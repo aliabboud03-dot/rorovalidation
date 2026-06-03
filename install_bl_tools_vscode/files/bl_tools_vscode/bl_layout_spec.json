@@ -1,0 +1,332 @@
+{
+  "page_size": {
+    "width": 612,
+    "height": 792,
+    "origin": "bottom-left"
+  },
+  "fields": {
+    "shipper": {
+      "x": 18.0,
+      "y": 756.0,
+      "width": 285.0,
+      "height": 32.0,
+      "font_size": 6.8,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "shipper_phone": {
+      "x": 31.5,
+      "y": 720.0,
+      "width": 270.0,
+      "height": 8.0,
+      "font_size": 6.5,
+      "leading": 7.0,
+      "align": "left",
+      "bold": false
+    },
+    "shipper_email": {
+      "x": 31.5,
+      "y": 708.0,
+      "width": 270.0,
+      "height": 8.0,
+      "font_size": 6.5,
+      "leading": 7.0,
+      "align": "left",
+      "bold": false
+    },
+    "consignee": {
+      "x": 18.0,
+      "y": 695.0,
+      "width": 285.0,
+      "height": 34.0,
+      "font_size": 6.8,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "consignee_phone": {
+      "x": 31.5,
+      "y": 659.0,
+      "width": 270.0,
+      "height": 8.0,
+      "font_size": 6.5,
+      "leading": 7.0,
+      "align": "left",
+      "bold": false
+    },
+    "consignee_email": {
+      "x": 31.5,
+      "y": 647.0,
+      "width": 270.0,
+      "height": 8.0,
+      "font_size": 6.5,
+      "leading": 7.0,
+      "align": "left",
+      "bold": false
+    },
+    "notify_to": {
+      "x": 18.0,
+      "y": 613.0,
+      "width": 139.0,
+      "height": 42.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "bis_license_number": {
+      "x": 164.0,
+      "y": 613.0,
+      "width": 139.0,
+      "height": 42.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "booking_no": {
+      "x": 309.5,
+      "y": 754.0,
+      "width": 145.0,
+      "height": 15.0,
+      "font_size": 6.4,
+      "leading": 7.5,
+      "align": "center",
+      "bold": true
+    },
+    "bl_no": {
+      "x": 455.0,
+      "y": 754.0,
+      "width": 141.0,
+      "height": 15.0,
+      "font_size": 6.4,
+      "leading": 7.5,
+      "align": "center",
+      "bold": true
+    },
+    "forwarding_agent": {
+      "x": 309.5,
+      "y": 729.0,
+      "width": 145.0,
+      "height": 15.0,
+      "font_size": 6.4,
+      "leading": 7.5,
+      "align": "center",
+      "bold": true
+    },
+    "export_reference": {
+      "x": 455.0,
+      "y": 729.0,
+      "width": 141.0,
+      "height": 15.0,
+      "font_size": 6.4,
+      "leading": 7.5,
+      "align": "center",
+      "bold": true
+    },
+    "pre_carriage_by": {
+      "x": 18.0,
+      "y": 543.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "port_of_loading": {
+      "x": 164.0,
+      "y": 543.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "vessel_name": {
+      "x": 18.0,
+      "y": 518.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "voyage_number": {
+      "x": 164.0,
+      "y": 518.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "port_of_discharge": {
+      "x": 18.0,
+      "y": 493.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "place_of_delivery": {
+      "x": 164.0,
+      "y": 493.0,
+      "width": 139.0,
+      "height": 13.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "marks_numbers": {
+      "x": 18.0,
+      "y": 416.0,
+      "width": 91.0,
+      "height": 176.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "package_number": {
+      "x": 116.0,
+      "y": 416.0,
+      "width": 44.0,
+      "height": 176.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "goods_description": {
+      "x": 167.0,
+      "y": 416.0,
+      "width": 333.0,
+      "height": 176.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "left",
+      "bold": false
+    },
+    "gross_weight": {
+      "x": 507.0,
+      "y": 416.0,
+      "width": 45.0,
+      "height": 176.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "gross_volume": {
+      "x": 557.0,
+      "y": 416.0,
+      "width": 39.0,
+      "height": 176.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "freight_terms": {
+      "x": 18.0,
+      "y": 90.0,
+      "width": 176.0,
+      "height": 12.0,
+      "font_size": 11.0,
+      "leading": 11.0,
+      "align": "center",
+      "bold": true
+    },
+    "etd": {
+      "x": 214.0,
+      "y": 90.0,
+      "width": 75.0,
+      "height": 10.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "left",
+      "bold": true
+    },
+    "freight_particulars": {
+      "x": 329.0,
+      "y": 73.0,
+      "width": 144.0,
+      "height": 44.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "left",
+      "bold": false
+    },
+    "freight_per": {
+      "x": 487.0,
+      "y": 73.0,
+      "width": 43.0,
+      "height": 44.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "rate": {
+      "x": 542.0,
+      "y": 73.0,
+      "width": 52.0,
+      "height": 44.0,
+      "font_size": 6.4,
+      "leading": 7.6,
+      "align": "center",
+      "bold": false
+    },
+    "total_freight": {
+      "x": 541.0,
+      "y": 23.0,
+      "width": 53.0,
+      "height": 10.0,
+      "font_size": 6.7,
+      "leading": 8.0,
+      "align": "center",
+      "bold": true
+    }
+  },
+  "watermarks": {
+    "_comment": "diagonal_text = big faint diagonal label drawn by the generator. stamp_text = blue boxed stamp near the top-right (null = no boxed stamp). The template is blank, so these are drawn per bl_type.",
+    "_diagonal_geometry": {
+      "center": [306, 400],
+      "angle": 52,
+      "color": "#8A8A8A",
+      "alpha": 0.16
+    },
+    "_stamp_geometry": {
+      "rect": [422.5, 514.0, 156.5, 66.0],
+      "color": "#1686C4"
+    },
+    "original": {
+      "diagonal_text": "BL ORIGINAL",
+      "stamp_text": "ORIGINAL"
+    },
+    "copy": {
+      "diagonal_text": "BL COPY",
+      "stamp_text": null
+    },
+    "draft": {
+      "diagonal_text": "DRAFT",
+      "stamp_text": null
+    },
+    "non_negotiable": {
+      "diagonal_text": "NON NEGOTIABLE",
+      "stamp_text": null
+    },
+    "telex_release": {
+      "diagonal_text": "TELEX RELEASE",
+      "stamp_text": null
+    }
+  }
+}
