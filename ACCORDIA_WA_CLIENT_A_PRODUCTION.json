@@ -40,103 +40,103 @@
         "assignments": {
           "assignments": [
             {
-              "id": "dfef647a-4a99-4e3c-b6a6-f8ad2f4e9670",
+              "id": "9de57fae-029b-45a8-8284-faf53a035ba6",
               "name": "BOT_ENABLED",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "e8dc2c13-3d35-4ad3-849e-051c9bf1b34d",
+              "id": "f864fab0-2db6-433a-99f8-eeedb2bcadeb",
               "name": "DRY_RUN",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "95aec6e8-82d2-4d41-b317-fb985c4e0a01",
+              "id": "8d38d09f-a654-471f-a679-03509d3ce0a9",
               "name": "CLIENT_PROFILE",
               "value": "CLIENT_A",
               "type": "string"
             },
             {
-              "id": "07d521df-f70e-46d8-a207-a63dd755431a",
+              "id": "f612cddd-db96-4c3a-b787-906f9ca8ba3a",
               "name": "ZAPI_EXPECTED_INSTANCE_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "be0b174f-158d-47b4-a70b-7c059552d5a8",
+              "id": "1e877fba-b6a2-413c-981e-94e0b318c1b3",
               "name": "ZAPI_CONNECTED_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "75a622a0-3a5a-43f5-9a85-eddb785afc5d",
+              "id": "77b2d716-ad45-4cfc-a2dd-5bce6921d7ff",
               "name": "CLIENT_A_GROUP_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "6cddb72a-7a8f-4fb1-959a-d66177416331",
+              "id": "9c95cadd-cf12-4c78-9d44-047fe6e7ea3f",
               "name": "CLIENT_A_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "6c6b8ded-6c61-4ed5-b134-4d0404266757",
+              "id": "da4006c8-b2fe-4cf1-9c4f-eb11ef188fb3",
               "name": "GOOGLE_SHEET_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "936aef24-7f73-40ba-9fe2-d70f7359e6a9",
+              "id": "73bf5ffe-c17d-4970-972c-155852dfe8c7",
               "name": "GOOGLE_DRIVE_FOLDER_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "b24b8d2e-fdcd-4d0f-9fd7-e773be1203c1",
+              "id": "707807f8-4a7e-4482-a49a-2983233fb45c",
               "name": "OPENAI_MODEL_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "4185f26b-313c-48e0-b6f7-d3ee2291c9d1",
+              "id": "10c5c9c3-346e-4883-99e9-62e2e4b8f580",
               "name": "DEBOUNCE_SECONDS",
               "value": 45,
               "type": "number"
             },
             {
-              "id": "6cffa6f7-1fe3-4b85-af28-81d510f91a28",
+              "id": "74494ae4-778e-475f-9987-a5e50ece0a27",
               "name": "COOLDOWN_SECONDS",
               "value": 300,
               "type": "number"
             },
             {
-              "id": "92e01bf4-f85b-4b08-b368-126cc70725ce",
+              "id": "f7dd95e4-8807-46db-ac98-f6bdcfe752d5",
               "name": "AUTO_REPLY_ENABLED",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "0f402717-4aac-422e-b735-3ef36b94bd9c",
+              "id": "4ea3bb12-aa22-416e-9ab0-3dc6aad00eba",
               "name": "AUTO_REPLY_TEXT",
               "value": "Thank you. We have received your order and are currently processing it. No further action is required at this time. We will contact you if any additional information is needed.",
               "type": "string"
             },
             {
-              "id": "a63a0780-e950-4391-a9b6-e8dd6055839c",
+              "id": "074678d6-eb38-40c1-8965-02adb924b284",
               "name": "ACKNOWLEDGEMENT_PHRASES",
               "value": "thank you,thanks,ok,okay,received,perfect,got it,gracias,merci",
               "type": "string"
             },
             {
-              "id": "c662c81d-58ba-4d17-a02c-b4bbe5613b25",
+              "id": "e9319d5b-1fe5-4f27-b6e6-89ef4ac66605",
               "name": "BOOKING_REQUEST_PHRASES",
               "value": "please process,process the booking,process this booking,process the above,please book,book this,booking request,proceed with the booking,confirm the booking,confirm booking",
               "type": "string"
             },
             {
-              "id": "3e0c3e93-3a42-4695-99a7-caf9ad9f87f5",
+              "id": "b8adc851-8cd5-4032-a349-821686527f8f",
               "name": "RECENT_BOOKING_WINDOW_SECONDS",
               "value": 86400,
               "type": "number"
@@ -174,7 +174,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "// ============================================================\n// Validate Instance Group and Client\n// ------------------------------------------------------------\n// GROUP-LEVEL intake policy: a callback is accepted for logging /\n// extraction only when instance, connected phone and group match\n// the configuration and it is a real received group message that\n// was not sent by the bot itself. Empty CONFIG placeholders fail\n// closed.\n//\n// The SENDER is classified but NOT filtered here, because booking\n// extraction and client replies are two independent decisions:\n//   - sender_is_client_a  -> may enter the reply round logic\n//   - any participant     -> booking media still gets extracted\n// Messages from non-client participants NEVER trigger a reply.\n// ============================================================\n\nconst m = ($input.item ?? {}).json ?? {};\n\n// Deterministic phone normalization: digits only, strip leading zeros.\nfunction normPhone(v) {\n  if (v === undefined || v === null) return '';\n  return String(v).replace(/[^0-9]/g, '').replace(/^0+/, '');\n}\n// Deterministic id normalization: trimmed, lowercased.\nfunction normId(v) {\n  return (v === undefined || v === null) ? '' : String(v).trim().toLowerCase();\n}\nfunction toBool(v) { return v === true || String(v).toLowerCase() === 'true'; }\n\n// Official Z-API received-message callback type.\nconst RECEIVED_CALLBACK_TYPE = 'ReceivedCallback';\n\nlet reason = null;\nif (!toBool(m.BOT_ENABLED)) reason = 'bot_disabled';\nelse if (m.event_type !== RECEIVED_CALLBACK_TYPE) reason = 'wrong_event_type';\nelse if (!m.ZAPI_EXPECTED_INSTANCE_ID || normId(m.instance_id) !== normId(m.ZAPI_EXPECTED_INSTANCE_ID)) reason = 'wrong_instance';\nelse if (!m.ZAPI_CONNECTED_PHONE || normPhone(m.connected_phone) !== normPhone(m.ZAPI_CONNECTED_PHONE)) reason = 'wrong_connected_phone';\nelse if (m.is_group !== true) reason = 'not_group';\nelse if (m.is_newsletter === true) reason = 'newsletter';\nelse if (m.is_status_reply === true) reason = 'status_reply';\nelse if (m.from_me === true) reason = 'sent_by_bot';\nelse if (!m.CLIENT_A_GROUP_ID || normId(m.group_id) !== normId(m.CLIENT_A_GROUP_ID)) reason = 'wrong_group';\nelse if (!m.message_id) reason = 'missing_message_id';\n\n// Sender classification (reply eligibility only - never gates extraction).\nconst senderIsClient = !!m.CLIENT_A_PHONE\n  && normPhone(m.sender_phone) === normPhone(m.CLIENT_A_PHONE);\n\n// Acknowledgement detection (used by cooldown logic).\nconst ackList = String(m.ACKNOWLEDGEMENT_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst normText = String(m.message_text || '').trim().toLowerCase().replace(/[\\s!.]+$/, '');\nconst isAcknowledgement = m.message_type === 'text' && ackList.includes(normText);\n\n// Explicit booking-request text detection (reply eligibility path 2).\nconst requestPhrases = String(m.BOOKING_REQUEST_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst lowerText = String(m.message_text || '').toLowerCase();\nconst hasBookingRequestText = m.message_type === 'text'\n  && requestPhrases.some((p) => lowerText.includes(p));\n\n// Round state key: the round always belongs to Client A in this group.\nconst stateKey = normId(m.group_id) + '::' + normPhone(m.CLIENT_A_PHONE);\n\nreturn {\n  json: {\n    ...m,\n    intake_allowed: reason === null,\n    ignored_reason: reason,\n    sender_is_client_a: senderIsClient,\n    is_acknowledgement: isAcknowledgement,\n    has_booking_request_text: hasBookingRequestText,\n    state_key: stateKey,\n  },\n};\n"
+        "jsCode": "// ============================================================\n// Validate Instance Group and Client\n// ------------------------------------------------------------\n// GROUP-LEVEL intake policy: a callback is accepted for logging /\n// extraction only when instance, connected phone and group match\n// the configuration and it is a real received group message that\n// was not sent by the bot itself. Empty CONFIG placeholders fail\n// closed.\n//\n// The SENDER is classified but NOT filtered here, because booking\n// extraction and client replies are two independent decisions:\n//   - sender_is_client_a  -> may enter the reply round logic\n//   - any participant     -> booking media still gets extracted\n// Messages from non-client participants NEVER trigger a reply.\n// ============================================================\n\nconst m = ($input.item ?? {}).json ?? {};\n\n// Deterministic phone normalization: digits only, strip leading zeros.\nfunction normPhone(v) {\n  if (v === undefined || v === null) return '';\n  return String(v).replace(/[^0-9]/g, '').replace(/^0+/, '');\n}\n// Deterministic id normalization: trimmed, lowercased.\nfunction normId(v) {\n  return (v === undefined || v === null) ? '' : String(v).trim().toLowerCase();\n}\nfunction toBool(v) { return v === true || String(v).toLowerCase() === 'true'; }\n\n// Official Z-API received-message callback type.\nconst RECEIVED_CALLBACK_TYPE = 'ReceivedCallback';\n\nlet reason = null;\nif (!toBool(m.BOT_ENABLED)) reason = 'bot_disabled';\nelse if (m.event_type !== RECEIVED_CALLBACK_TYPE) reason = 'wrong_event_type';\nelse if (!m.ZAPI_EXPECTED_INSTANCE_ID || normId(m.instance_id) !== normId(m.ZAPI_EXPECTED_INSTANCE_ID)) reason = 'wrong_instance';\nelse if (!m.ZAPI_CONNECTED_PHONE || normPhone(m.connected_phone) !== normPhone(m.ZAPI_CONNECTED_PHONE)) reason = 'wrong_connected_phone';\nelse if (m.is_group !== true) reason = 'not_group';\nelse if (m.is_newsletter === true) reason = 'newsletter';\nelse if (m.is_status_reply === true) reason = 'status_reply';\nelse if (m.from_me === true) reason = 'sent_by_bot';\nelse if (!m.CLIENT_A_GROUP_ID || normId(m.group_id) !== normId(m.CLIENT_A_GROUP_ID)) reason = 'wrong_group';\nelse if (!m.message_id) reason = 'missing_message_id';\n\n// Sender classification (reply eligibility only - never gates extraction).\nconst senderIsClient = !!m.CLIENT_A_PHONE\n  && normPhone(m.sender_phone) === normPhone(m.CLIENT_A_PHONE);\n\n// Acknowledgement detection (used by cooldown logic).\nconst ackList = String(m.ACKNOWLEDGEMENT_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst normText = String(m.message_text || '').trim().toLowerCase().replace(/[\\s!.]+$/, '');\nconst isAcknowledgement = m.message_type === 'text' && ackList.includes(normText);\n\n// Explicit booking-request text detection (reply eligibility path 2).\nconst requestPhrases = String(m.BOOKING_REQUEST_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst lowerText = String(m.message_text || '').toLowerCase();\nconst hasBookingRequestText = m.message_type === 'text'\n  && requestPhrases.some((p) => lowerText.includes(p));\n\n// Out-of-scope callbacks (other groups/instances, DMs, disabled bot)\n// must not have their CONTENT persisted - only safe metadata is logged.\nconst OUT_OF_SCOPE_REASONS = ['bot_disabled', 'wrong_event_type', 'wrong_instance', 'wrong_connected_phone', 'not_group', 'wrong_group'];\nconst logContentAllowed = reason === null || !OUT_OF_SCOPE_REASONS.includes(reason);\n\n// Round state key: the round always belongs to Client A in this group.\nconst stateKey = normId(m.group_id) + '::' + normPhone(m.CLIENT_A_PHONE);\n\nreturn {\n  json: {\n    ...m,\n    intake_allowed: reason === null,\n    ignored_reason: reason,\n    log_content_allowed: logContentAllowed,\n    sender_is_client_a: senderIsClient,\n    is_acknowledgement: isAcknowledgement,\n    has_booking_request_text: hasBookingRequestText,\n    state_key: stateKey,\n  },\n};\n"
       },
       "id": "1c03519c-efca-42fe-8c68-12e1f9ad96e3",
       "name": "Validate Instance Group and Client",
@@ -231,7 +231,7 @@
           "conditions": [
             {
               "id": "f1392b4e-b997-4f39-a254-bc34587b6d1c",
-              "leftValue": "={{ !!$('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID && !!$('Validate Instance Group and Client').first().json.message_id }}",
+              "leftValue": "={{ !!$('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID && (!!$('Validate Instance Group and Client').first().json.message_id || $('Validate Instance Group and Client').first().json.ignored_reason === 'missing_message_id') }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -275,21 +275,21 @@
             "message_id": "={{ $('Validate Instance Group and Client').first().json.message_id || '' }}",
             "instance_id": "={{ $('Validate Instance Group and Client').first().json.instance_id || '' }}",
             "group_id": "={{ $('Validate Instance Group and Client').first().json.group_id || '' }}",
-            "group_name": "={{ $('Validate Instance Group and Client').first().json.group_name || '' }}",
+            "group_name": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? ($('Validate Instance Group and Client').first().json.group_name || '') : '' }}",
             "sender_phone": "={{ $('Validate Instance Group and Client').first().json.sender_phone || '' }}",
             "sender_lid": "={{ $('Validate Instance Group and Client').first().json.sender_lid || '' }}",
-            "sender_name": "={{ $('Validate Instance Group and Client').first().json.sender_name || '' }}",
+            "sender_name": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? ($('Validate Instance Group and Client').first().json.sender_name || '') : '' }}",
             "direction": "incoming",
             "message_type": "={{ $('Validate Instance Group and Client').first().json.message_type }}",
-            "message_text": "={{ $('Validate Instance Group and Client').first().json.message_text }}",
-            "caption": "={{ $('Validate Instance Group and Client').first().json.caption }}",
-            "media_url": "={{ $('Validate Instance Group and Client').first().json.media_url || '' }}",
+            "message_text": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? $('Validate Instance Group and Client').first().json.message_text : '' }}",
+            "caption": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? $('Validate Instance Group and Client').first().json.caption : '' }}",
+            "media_url": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? ($('Validate Instance Group and Client').first().json.media_url || '') : '' }}",
             "media_mime_type": "={{ $('Validate Instance Group and Client').first().json.media_mime_type || '' }}",
             "media_file_name": "={{ $('Validate Instance Group and Client').first().json.media_file_name || '' }}",
             "from_me": "={{ $('Validate Instance Group and Client').first().json.from_me ? 'TRUE' : 'FALSE' }}",
             "processing_status": "={{ $('Validate Instance Group and Client').first().json.intake_allowed ? 'LOGGED_ONLY' : 'IGNORED' }}",
             "ignored_reason": "={{ $('Validate Instance Group and Client').first().json.ignored_reason || 'wrong_client' }}",
-            "raw_payload_json": "={{ $('Validate Instance Group and Client').first().json.raw_payload_json }}"
+            "raw_payload_json": "={{ $('Validate Instance Group and Client').first().json.log_content_allowed ? $('Validate Instance Group and Client').first().json.raw_payload_json : '' }}"
           },
           "matchingColumns": [],
           "schema": [
@@ -477,7 +477,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "a0c6805e-ece2-4e01-8961-d174734c9bde",
       "name": "Log Ignored Message",
@@ -914,7 +916,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "482436d9-e441-42c9-8772-c8b895118493",
       "name": "Append Employee Message",
@@ -1212,7 +1216,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "48011d76-afd3-4b53-8c89-80eb2c9d0452",
       "name": "Append Incoming Message",
@@ -1428,7 +1434,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "b0e89bf5-dcd3-4ad2-bfc6-2f2dd96ae6cb",
       "name": "Update Client A Bot State",
@@ -1844,7 +1852,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "f3ce5f30-2668-4a33-969c-ea880c1aa0b6",
       "name": "Upsert Order Round",
@@ -2042,7 +2052,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "43aba9de-0cfa-4123-8d57-9c0ac9fa0632",
       "name": "Close Round Without Reply",
@@ -2091,6 +2103,40 @@
       "position": [
         6256,
         192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0e4bfc2f-0857-4de9-83ef-86d32489b21a",
+              "leftValue": "={{ !$json.error && !!($json.messageId || $json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cd0da521-963c-4db0-801b-d47047588ad5",
+      "name": "Was Confirmation Sent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6800,
+        96
       ]
     },
     {
@@ -2340,22 +2386,27 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "285f6581-2c78-4867-94c5-f21df8fd935e",
       "name": "Log Outgoing Confirmation",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        6800,
-        96
+        7296,
+        32
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": null,
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -2581,14 +2632,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "babc3ef1-b36e-4758-bd69-32fe91eb108f",
       "name": "Log Skipped Confirmation",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        6528,
+        6800,
         336
       ],
       "credentials": {
@@ -2596,7 +2649,10 @@
           "id": null,
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -2783,14 +2839,16 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "0a15d200-57a3-4b4e-9434-9c9735032969",
       "name": "Update Round After Reply",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        7072,
+        7344,
         192
       ],
       "credentials": {
@@ -2798,7 +2856,10 @@
           "id": null,
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -2949,22 +3010,367 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "7c979be7-d8a5-47b1-8e3c-271d3c324e34",
       "name": "Close Client A Round",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        7344,
-        192
+        7072,
+        32
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": null,
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Bot_State",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state_key": "={{ $('Aggregate Client A Round').first().json.state_key }}",
+            "response_sent": "TRUE",
+            "response_sent_at": "={{ $now.toISO() }}",
+            "cooldown_until": "={{ new Date(Date.now() + Number($('Aggregate Client A Round').first().json.COOLDOWN_SECONDS) * 1000).toISOString() }}",
+            "status": "CLOSED",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "state_key"
+          ],
+          "schema": [
+            {
+              "id": "state_key",
+              "displayName": "state_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "group_id",
+              "displayName": "group_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_phone",
+              "displayName": "client_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current_round_id",
+              "displayName": "current_round_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "round_started_at",
+              "displayName": "round_started_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message_id",
+              "displayName": "last_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message_at",
+              "displayName": "last_message_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_count",
+              "displayName": "message_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "response_sent",
+              "displayName": "response_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "response_sent_at",
+              "displayName": "response_sent_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cooldown_until",
+              "displayName": "cooldown_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "5c8c853a-ad1a-4520-9d09-11a7f4ac15ef",
+      "name": "Close Round After Skip",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        6528,
+        336
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": null,
+          "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Bot_State",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "state_key": "={{ $('Aggregate Client A Round').first().json.state_key }}",
+            "response_sent": "FALSE",
+            "status": "CLOSED",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "state_key"
+          ],
+          "schema": [
+            {
+              "id": "state_key",
+              "displayName": "state_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "group_id",
+              "displayName": "group_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "client_phone",
+              "displayName": "client_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current_round_id",
+              "displayName": "current_round_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "round_started_at",
+              "displayName": "round_started_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message_id",
+              "displayName": "last_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message_at",
+              "displayName": "last_message_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message_count",
+              "displayName": "message_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "response_sent",
+              "displayName": "response_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "response_sent_at",
+              "displayName": "response_sent_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cooldown_until",
+              "displayName": "cooldown_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "bb746519-fda1-475b-817a-c8e45c7d1999",
+      "name": "Close Round After Send Failure",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        7072,
+        560
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": null,
+          "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -3235,7 +3641,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "88987e30-d045-47d4-a492-5022a7617969",
       "name": "Create Document Record",
@@ -3398,6 +3806,30 @@
       "position": [
         10336,
         400
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "OPENAI_ACCORDIA_ORDERS"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=https://api.openai.com/v1/files/{{ $('Record OpenAI Upload').item.json.openai_file_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "options": {}
+      },
+      "id": "89d0542a-398c-4561-a759-efd30a8c2d99",
+      "name": "OpenAI - Delete Failed File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        10336,
+        640
       ],
       "onError": "continueRegularOutput",
       "credentials": {
@@ -3604,7 +4036,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "3f8d0cc3-a5ef-402c-a782-5527f0c1769a",
       "name": "Update Document After Parse",
@@ -4107,7 +4541,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "a67ecc5b-8639-4bc2-9c22-d69892da1b6d",
       "name": "Upsert Client A Booking",
@@ -4129,7 +4565,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "// ============================================================\n// Split Equipment Lines\n// ------------------------------------------------------------\n// One item per equipment line, with a stable key so re-sending the\n// same document updates rather than duplicates:\n//   equipment_record_id = booking_reference :: document_id :: line\n// Returns no items when a booking has no equipment lines.\n// ============================================================\n\n// Input items are Client_A_Bookings sheet rows (no equipment_lines\n// column), so the prepared bookings are read from the Prepare\n// Booking Upsert node directly.\nconst nowIso = new Date().toISOString();\nconst items = [];\nfor (const b of $('Prepare Booking Upsert').all().map((i) => i.json)) {\n  if (!b || !b.booking_reference) continue;\n  for (const line of (b.equipment_lines || [])) {\n    items.push({\n      json: {\n        equipment_record_id: b.booking_reference + '::' + b.document_id + '::' + line.line_number,\n        booking_reference: b.booking_reference,\n        document_id: b.document_id,\n        line_number: line.line_number,\n        container_type_raw: line.container_type_raw,\n        container_size: line.container_size,\n        container_class: line.container_class,\n        equipment_number: line.equipment_number,\n        seal_number: line.seal_number,\n        remarks: line.remarks,\n        created_at: nowIso,\n        updated_at: nowIso,\n        GOOGLE_SHEET_ID: b.GOOGLE_SHEET_ID,\n      },\n    });\n  }\n}\nreturn items;\n"
+        "jsCode": "// ============================================================\n// Split Equipment Lines\n// ------------------------------------------------------------\n// One item per equipment line of every booking whose row write\n// SUCCEEDED (input items are the Upsert Client A Booking success\n// echoes; a failed booking write must not persist equipment).\n// Stable key: booking_reference :: line_number - a revised booking\n// UPDATES its lines in place instead of accumulating stale rows\n// per document; the document_id column records the source document\n// of the latest write. Returns no items when there is no equipment.\n// ============================================================\n\nconst nowIso = new Date().toISOString();\nconst written = new Set($input.all()\n  .map((i) => (i.json || {}).booking_reference)\n  .filter((r) => r !== undefined && r !== null && r !== '')\n  .map((r) => String(r)));\n\nconst items = [];\nfor (const b of $('Prepare Booking Upsert').all().map((i) => i.json)) {\n  if (!b || !b.booking_reference) continue;\n  if (!written.has(String(b.booking_reference))) continue;\n  for (const line of (b.equipment_lines || [])) {\n    items.push({\n      json: {\n        equipment_record_id: b.booking_reference + '::' + line.line_number,\n        booking_reference: b.booking_reference,\n        document_id: b.document_id,\n        line_number: line.line_number,\n        container_type_raw: line.container_type_raw,\n        container_size: line.container_size,\n        container_class: line.container_class,\n        equipment_number: line.equipment_number,\n        seal_number: line.seal_number,\n        remarks: line.remarks,\n        created_at: nowIso,\n        updated_at: nowIso,\n        GOOGLE_SHEET_ID: b.GOOGLE_SHEET_ID,\n      },\n    });\n  }\n}\nreturn items;\n"
       },
       "id": "96b599dd-6357-428d-8519-252115032cc7",
       "name": "Split Equipment Lines",
@@ -4286,7 +4722,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "8a04495b-6c05-4333-a158-e14a4253ca48",
       "name": "Upsert Client A Equipment",
@@ -4308,7 +4746,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "// ============================================================\n// Log Processing Error\n// ------------------------------------------------------------\n// Shapes ONE safe Errors_Log row from any failed branch. Secrets\n// are actively scrubbed from the message and context: bearer\n// values, sk- keys, long hex blobs, JWTs and any field whose name\n// contains token/secret/credential/password/authorization/cookie.\n// A failure here must never resend the WhatsApp confirmation -\n// this branch only ever appends to the error sheet.\n// ============================================================\n\nconst item = ($input.item ?? {}).json ?? {};\nconst nowIso = new Date().toISOString();\n\nfunction scrubText(v) {\n  return String(v === undefined || v === null ? '' : v)\n    .replace(/bearer\\s+[a-z0-9._~+/=-]{8,}/gi, 'Bearer [REDACTED]')\n    .replace(/sk-[a-z0-9_-]{8,}/gi, '[REDACTED_KEY]')\n    .replace(/[a-f0-9]{32,}/gi, '[REDACTED_HEX]')\n    .replace(/eyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{5,}/g, '[REDACTED_JWT]')\n    .slice(0, 1500);\n}\nconst SENSITIVE_KEY_FRAGMENTS = ['token', 'secret', 'credential', 'password', 'authorization', 'cookie', 'apikey', 'api-key'];\nfunction scrubDeep(value, depth) {\n  if (depth > 8) return '[MaxDepth]';\n  if (Array.isArray(value)) return value.slice(0, 30).map((v) => scrubDeep(v, depth + 1));\n  if (value && typeof value === 'object') {\n    const out = {};\n    for (const k of Object.keys(value).slice(0, 60)) {\n      const lk = String(k).toLowerCase();\n      out[k] = SENSITIVE_KEY_FRAGMENTS.some((f) => lk.includes(f)) ? '[REDACTED]' : scrubDeep(value[k], depth + 1);\n    }\n    return out;\n  }\n  if (typeof value === 'string') return scrubText(value);\n  return value;\n}\n\nconst err = (item.error && typeof item.error === 'object') ? item.error : null;\nconst errorMessage = scrubText(\n  (err && (err.message || err.description))\n  || item.error_summary\n  || item.extraction_error\n  || item.error_message\n  || (typeof item.error === 'string' ? item.error : '')\n  || 'unknown error');\nconst nodeName = (err && err.node && err.node.name) ? String(err.node.name) : (item.failed_node || 'unknown');\n\n// Round/message/document context: prefer the item itself, fall back to\n// the round context when this execution has one.\nlet roundId = item.round_id || '';\nlet messageId = item.message_id || '';\nconst documentId = item.document_id || '';\nif (!roundId || !messageId) {\n  try {\n    const ctx = $('Open or Update Message Round').first().json;\n    roundId = roundId || ctx.round_id || '';\n    messageId = messageId || ctx.message_id || '';\n  } catch (e) { /* no round context in this path */ }\n}\n\nlet executionId = '';\ntry { executionId = String($execution.id); } catch (e) { executionId = ''; }\n\nlet sheetId = item.GOOGLE_SHEET_ID || '';\nif (!sheetId) {\n  try { sheetId = $('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID || ''; } catch (e) { sheetId = ''; }\n}\n\nconst context = scrubDeep({\n  stage: item.error_stage || null,\n  parse_status: item.parse_status || null,\n  extraction_status: item.extraction_status || null,\n  source_type: item.source_type || null,\n  http_code: err && err.httpCode ? err.httpCode : null,\n  description: err && err.description ? String(err.description).slice(0, 500) : null,\n}, 0);\n\nreturn {\n  json: {\n    error_at: nowIso,\n    execution_id: executionId,\n    node_name: nodeName,\n    stage: String(item.error_stage || nodeName),\n    round_id: String(roundId),\n    message_id: String(messageId),\n    document_id: String(documentId),\n    error_type: err && err.name ? String(err.name) : String(item.error_type || 'ProcessingError'),\n    error_message: errorMessage,\n    raw_context_json: JSON.stringify(context).slice(0, 20000),\n    resolved: 'FALSE',\n    GOOGLE_SHEET_ID: sheetId,\n  },\n};\n"
+        "jsCode": "// ============================================================\n// Log Processing Error\n// ------------------------------------------------------------\n// Shapes ONE safe Errors_Log row from any failed branch. Secrets\n// are actively scrubbed from the message and context: bearer\n// values, sk- keys, long hex blobs, JWTs and any field whose name\n// contains token/secret/credential/password/authorization/cookie.\n// A failure here must never resend the WhatsApp confirmation -\n// this branch only ever appends to the error sheet.\n// ============================================================\n\nconst item = ($input.item ?? {}).json ?? {};\nconst nowIso = new Date().toISOString();\n\nfunction scrubText(v) {\n  return String(v === undefined || v === null ? '' : v)\n    .replace(/bearer\\s+[a-z0-9._~+/=-]{8,}/gi, 'Bearer [REDACTED]')\n    .replace(/sk-[a-z0-9_-]{8,}/gi, '[REDACTED_KEY]')\n    .replace(/[a-f0-9]{32,}/gi, '[REDACTED_HEX]')\n    .replace(/eyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{5,}/g, '[REDACTED_JWT]')\n    .slice(0, 1500);\n}\nconst SENSITIVE_KEY_FRAGMENTS = ['token', 'secret', 'credential', 'password', 'authorization', 'cookie', 'apikey', 'api-key'];\nfunction scrubDeep(value, depth) {\n  if (depth > 8) return '[MaxDepth]';\n  if (Array.isArray(value)) return value.slice(0, 30).map((v) => scrubDeep(v, depth + 1));\n  if (value && typeof value === 'object') {\n    const out = {};\n    for (const k of Object.keys(value).slice(0, 60)) {\n      const lk = String(k).toLowerCase();\n      out[k] = SENSITIVE_KEY_FRAGMENTS.some((f) => lk.includes(f)) ? '[REDACTED]' : scrubDeep(value[k], depth + 1);\n    }\n    return out;\n  }\n  if (typeof value === 'string') return scrubText(value);\n  return value;\n}\n\nconst err = (item.error && typeof item.error === 'object') ? item.error : null;\nconst errorMessage = scrubText(\n  (err && (err.message || err.description))\n  || item.error_summary\n  || item.extraction_error\n  || item.error_message\n  || (typeof item.error === 'string' ? item.error : '')\n  || 'unknown error');\nconst nodeName = (err && err.node && err.node.name) ? String(err.node.name) : (item.failed_node || 'unknown');\n\n// Round/message/document context: prefer the item itself, fall back to\n// the round context when this execution has one.\nlet roundId = item.round_id || '';\nlet messageId = item.message_id || '';\nlet documentId = item.document_id || '';\nlet stageHint = item.error_stage || '';\nif (!roundId || !messageId) {\n  try {\n    const ctx = $('Open or Update Message Round').first().json;\n    roundId = roundId || ctx.round_id || '';\n    messageId = messageId || ctx.message_id || '';\n  } catch (e) { /* no round context in this path */ }\n}\nif (!documentId || !roundId || !stageHint) {\n  try {\n    const vb = $('Validate Extracted Booking').item.json;\n    documentId = documentId || vb.document_id || '';\n    roundId = roundId || vb.round_id || '';\n    messageId = messageId || vb.message_id || '';\n    stageHint = stageHint || vb.error_stage || '';\n  } catch (e) { /* no extraction context in this path */ }\n}\n\nlet executionId = '';\ntry { executionId = String($execution.id); } catch (e) { executionId = ''; }\n\nlet sheetId = item.GOOGLE_SHEET_ID || '';\nif (!sheetId) {\n  try { sheetId = $('CONFIG - CLIENT A').first().json.GOOGLE_SHEET_ID || ''; } catch (e) { sheetId = ''; }\n}\n\nconst context = scrubDeep({\n  stage: item.error_stage || null,\n  parse_status: item.parse_status || null,\n  extraction_status: item.extraction_status || null,\n  source_type: item.source_type || null,\n  http_code: err && err.httpCode ? err.httpCode : null,\n  description: err && err.description ? String(err.description).slice(0, 500) : null,\n}, 0);\n\nreturn {\n  json: {\n    error_at: nowIso,\n    execution_id: executionId,\n    node_name: nodeName,\n    stage: String(stageHint || nodeName),\n    round_id: String(roundId),\n    message_id: String(messageId),\n    document_id: String(documentId),\n    error_type: err && err.name ? String(err.name) : String(item.error_type || 'ProcessingError'),\n    error_message: errorMessage,\n    raw_context_json: JSON.stringify(context).slice(0, 20000),\n    resolved: 'FALSE',\n    GOOGLE_SHEET_ID: sheetId,\n  },\n};\n"
       },
       "id": "6b5b23a6-13f6-4125-9d04-0116f82d1bb8",
       "name": "Log Processing Error",
@@ -4453,7 +4891,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "1c4fed5d-2763-44d4-87e4-c5a798bd40cd",
       "name": "Append Error Row",
@@ -4472,7 +4912,7 @@
     },
     {
       "parameters": {
-        "content": "## POST-IMPORT SETUP — CLIENT A\n\n**Nothing runs and nothing is sent after a fresh import: `BOT_ENABLED=false`, `DRY_RUN=true`, and every ID placeholder is empty (the intake fails closed until configured).**\n\n1. Import this JSON into n8n Cloud.\n2. Ensure the verified Z-API WhatsApp community node (`@z-api/n8n-nodes-zapi`, \"Z-API WhatsApp\" by Irrah Group) is enabled for this n8n instance (instance owner approves verified community nodes once).\n3. Create a Z-API instance in the Z-API console.\n4. Link the dedicated WhatsApp Business number by scanning the QR code.\n5. Create the n8n credential `ZAPI_ACCORDIA_ORDERS` (type: Z-API API).\n6. Enter the Z-API Instance ID, Instance Token and Client Token ONLY inside that credential UI — never in this workflow, never in Sheets.\n7. Create the OpenAI credential `OPENAI_ACCORDIA_ORDERS` (type: OpenAI) with your API key.\n8. Create the Google credentials `GOOGLE_SHEETS_ACCORDIA_ORDERS` (Google Sheets OAuth2) and `GOOGLE_DRIVE_ACCORDIA_ORDERS` (Google Drive OAuth2).\n9. Create ONE Google Spreadsheet with tabs and EXACT headers: `Messages_Log`, `Bot_State`, `Order_Rounds`, `Documents`, `Client_A_Bookings`, `Client_A_Equipment`, `Errors_Log` (column lists are in the section sticky notes and must match letter-for-letter).\n10. Create one Google Drive folder for Client A order documents.\n11. Fill EVERY field in `CONFIG - CLIENT A`: instance ID, connected phone, group ID, client phone, Sheet ID, Drive folder ID, OpenAI model ID. Attach all four credentials to their nodes (each node references the credential by name and shows a warning until attached).\n12. Keep `BOT_ENABLED=false` and `DRY_RUN=true` while wiring things up.\n13. Publish the workflow.\n14. Copy the **Production URL** from `Z-API - Incoming Message Webhook`.\n15. Configure that HTTPS URL as the Z-API \"On receive\" webhook (Z-API accepts ONLY HTTPS webhook URLs).\n16. Disable Z-API notifications for messages sent by the connected number (\"notify sent by me\") unless specifically needed — the intake drops `fromMe` events anyway.\n17. Add the bot number ONLY to the private `Bot Build` test group.\n18. For the test run set `BOT_ENABLED=true` (keep `DRY_RUN=true` — replies stay suppressed), set the test group ID + a test client phone in CONFIG, republish, then send: three consecutive text messages, one PDF, and one image with a caption.\n19. Verify in the Sheets/Drive: every incoming message logged in `Messages_Log`; only ONE round in `Order_Rounds`; NO real WhatsApp reply was sent (DRY RUN row appears as outgoing with status DRY_RUN); documents arrive in the Drive folder; `Documents` rows show strict JSON extraction results; bookings + equipment rows are written.\n20. Set the actual Client A group ID and Client A phone in `CONFIG - CLIENT A`.\n21. Set `DRY_RUN=false`.\n22. Set `BOT_ENABLED=true`.\n23. Publish again.\n24. Only then add the dedicated bot number to the real Client A group.\n\n**Security / privacy notes**\n- Z-API cannot attach custom headers to its webhook calls, so the webhook has no header auth by design. Every callback is validated against the configured instance ID, connected phone and group ID, and unknown callers are ignored.\n- Z-API media links expire (30 days) and are fetched DURING the execution; originals are copied to Drive immediately.\n- Successful production executions are NOT retained (`saveDataSuccessExecution: none`) — the operational record lives in Google Sheets and Drive. Failed executions ARE retained for troubleshooting; manual test executions are saved.\n- Request headers are dropped before any record is written; body fields whose names contain token/secret/credential/password/authorization/cookie are redacted; error rows are scrubbed before writing.\n- OpenAI receives ONLY the order file, round text/captions and extraction instructions (`store:false`; temp files deleted after extraction). No credentials, webhook headers, Google IDs, group IDs or config phone numbers are sent.",
+        "content": "## POST-IMPORT SETUP — CLIENT A\n\n**Nothing runs and nothing is sent after a fresh import: `BOT_ENABLED=false`, `DRY_RUN=true`, and every ID placeholder is empty (the intake fails closed until configured).**\n\n1. Import this JSON into n8n Cloud.\n2. Ensure the verified Z-API WhatsApp community node (`@z-api/n8n-nodes-zapi`, \"Z-API WhatsApp\" by Irrah Group) is enabled for this n8n instance (instance owner approves verified community nodes once).\n3. Create a Z-API instance in the Z-API console.\n4. Link the dedicated WhatsApp Business number by scanning the QR code.\n5. Create the n8n credential `ZAPI_ACCORDIA_ORDERS` (type: Z-API API).\n6. Enter the Z-API Instance ID, Instance Token and Client Token ONLY inside that credential UI — never in this workflow, never in Sheets.\n7. Create the OpenAI credential `OPENAI_ACCORDIA_ORDERS` (type: OpenAI) with your API key.\n8. Create the Google credentials `GOOGLE_SHEETS_ACCORDIA_ORDERS` (Google Sheets OAuth2) and `GOOGLE_DRIVE_ACCORDIA_ORDERS` (Google Drive OAuth2).\n9. Create ONE Google Spreadsheet with tabs `Messages_Log`, `Bot_State`, `Order_Rounds`, `Documents`, `Client_A_Bookings`, `Client_A_Equipment`, `Errors_Log`. Row 1 of each tab must contain the EXACT headers from the \"SHEET COLUMNS — EXACT HEADERS\" sticky note, letter-for-letter — the Sheets nodes hard-fail on any missing/renamed column.\n10. Create one Google Drive folder for Client A order documents.\n11. Fill EVERY field in `CONFIG - CLIENT A`: instance ID, connected phone, group ID, client phone, Sheet ID, Drive folder ID, OpenAI model ID. Attach all four credentials to their nodes (each node references the credential by name and shows a warning until attached).\n12. Keep `BOT_ENABLED=false` and `DRY_RUN=true` while wiring things up.\n13. Publish the workflow.\n14. Copy the **Production URL** from `Z-API - Incoming Message Webhook`.\n15. Configure that HTTPS URL as the Z-API \"On receive\" webhook (Z-API accepts ONLY HTTPS webhook URLs). Recommended: first edit the webhook node Path to a long random value — Z-API cannot send auth headers, so the URL itself is the shared secret; treat it like a credential.\n16. Disable Z-API notifications for messages sent by the connected number (\"notify sent by me\") unless specifically needed — the intake drops `fromMe` events anyway.\n17. Add the bot number ONLY to the private `Bot Build` test group.\n18. For the test run set `BOT_ENABLED=true` (keep `DRY_RUN=true` — replies stay suppressed), set the test group ID + a test client phone in CONFIG, republish, then send: three consecutive text messages, one PDF, and one image with a caption.\n19. Verify in the Sheets/Drive: every incoming message logged in `Messages_Log`; only ONE round in `Order_Rounds`; NO real WhatsApp reply was sent (DRY RUN row appears as outgoing with status DRY_RUN); documents arrive in the Drive folder; `Documents` rows show strict JSON extraction results; bookings + equipment rows are written.\n20. Set the actual Client A group ID and Client A phone in `CONFIG - CLIENT A`.\n21. Set `DRY_RUN=false`.\n22. Set `BOT_ENABLED=true`.\n23. Publish again.\n24. Only then add the dedicated bot number to the real Client A group.\n\n**Security / privacy notes**\n- Z-API cannot attach custom headers to its webhook calls, so the webhook has no header auth by design. Every callback is validated against the configured instance ID, connected phone and group ID, and unknown callers are ignored.\n- Z-API media links expire (30 days) and are fetched DURING the execution; originals are copied to Drive immediately.\n- Successful production executions are NOT retained (`saveDataSuccessExecution: none`) — the operational record lives in Google Sheets and Drive. Failed executions ARE retained for troubleshooting; manual test executions are saved.\n- Request headers are dropped before any record is written; body fields whose names contain token/secret/credential/password/authorization/cookie are redacted; error rows are scrubbed before writing.\n- OpenAI receives ONLY the order file, round text/captions and extraction instructions (`store:false`; temp files deleted after extraction). No credentials, webhook headers, Google IDs, group IDs or config phone numbers are sent.",
         "height": 1760,
         "width": 880,
         "color": 4
@@ -4534,7 +4974,7 @@
     },
     {
       "parameters": {
-        "content": "## 3 · ONE CONFIRMATION REPLY\n\nThe surviving execution aggregates the round, upserts `Order_Rounds`, and checks reply eligibility (see DECISION MODEL). The actual send additionally requires `AUTO_REPLY_ENABLED=true`, `DRY_RUN=false`, and `response_sent` still false. The Z-API WhatsApp node sends `AUTO_REPLY_TEXT` to the group id; the returned message id is logged as an outgoing `Messages_Log` row; `Bot_State` closes with `response_sent=TRUE` and `cooldown_until = now + COOLDOWN_SECONDS`. Skipped sends (dry run / disabled) are logged and close the round the same way so no later duplicate reply is possible. A send failure goes to the error log and leaves the round open for the next client message.",
+        "content": "## 3 · ONE CONFIRMATION REPLY\n\nThe surviving execution aggregates the round, upserts `Order_Rounds`, and checks reply eligibility (see DECISION MODEL). The actual send additionally requires `AUTO_REPLY_ENABLED=true`, `DRY_RUN=false`, and `response_sent` still false. The Z-API WhatsApp node sends `AUTO_REPLY_TEXT` to the group id; the returned message id is logged as an outgoing `Messages_Log` row; `Bot_State` closes with `response_sent=TRUE` and `cooldown_until = now + COOLDOWN_SECONDS`. The round state is closed FIRST after a confirmed send (and every post-send Sheets write retries), so a transient failure can never re-open the reply window. Skipped sends (dry run / disabled) are logged and close the round the same way. The Z-API node reports send failures on its normal output as an error field, so a dedicated gate checks the returned messageId: a failed send is error-logged, the round closes UNREPLIED (no cooldown), and archiving/extraction still runs — the reply is not retried automatically.",
         "height": 288,
         "width": 1440
       },
@@ -4579,7 +5019,7 @@
     },
     {
       "parameters": {
-        "content": "## 6 · BOOKINGS, EQUIPMENT & ERRORS\n\nBooking key = CLIENT_A + booking_reference (`record_id`). First receipt creates revision 1; an exact repeat leaves the row unchanged; changed data updates in place and increments `revision_number`. Equipment lines are stored per line with key booking_reference::document_id::line_number. Bookings without a reference are never finalized — the document stays REVIEW_REQUIRED and the reason is error-logged. All error branches feed `Errors_Log` through a scrubber that removes secrets/tokens before writing.",
+        "content": "## 6 · BOOKINGS, EQUIPMENT & ERRORS\n\nBooking key = CLIENT_A + booking_reference (`record_id`). First receipt creates revision 1; an exact repeat leaves the row unchanged; changed data updates in place and increments `revision_number`. Equipment lines are stored per line with key booking_reference::line_number (the latest revision updates lines in place — no stale rows per re-sent document; the document_id column records the source document of the latest write), and only for bookings whose row write succeeded. Bookings without a reference are never finalized — the document stays REVIEW_REQUIRED and the reason is error-logged. All error branches feed `Errors_Log` through a scrubber that removes secrets/tokens before writing.",
         "height": 256,
         "width": 1440
       },
@@ -4590,6 +5030,22 @@
       "position": [
         11600,
         -32
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## SHEET COLUMNS — EXACT HEADERS\n\nRow 1 of each tab must contain exactly these headers (names must match letter-for-letter; order may vary):\n\n**Messages_Log**\nreceived_at, round_id, message_id, instance_id, group_id, group_name, sender_phone, sender_lid, sender_name, direction, message_type, message_text, caption, media_url, media_mime_type, media_file_name, from_me, processing_status, ignored_reason, raw_payload_json\n\n**Bot_State**\nstate_key, group_id, client_phone, current_round_id, round_started_at, last_message_id, last_message_at, message_count, response_sent, response_sent_at, cooldown_until, status, updated_at\n\n**Order_Rounds**\nround_id, group_id, group_name, client_phone, round_started_at, last_message_at, message_count, combined_text, document_count, image_count, reply_text, reply_message_id, reply_sent_at, status, extraction_status, created_at, updated_at\n\n**Documents**\ndocument_id, round_id, message_id, source_type, original_filename, mime_type, zapi_media_url, drive_file_id, drive_url, openai_file_id, parse_status, review_status, error_message, received_at, processed_at\n\n**Client_A_Bookings**\nrecord_id, booking_reference, booking_number, shipper, consignee, voyage_raw, voyage_code, vessel_name, pol_raw, pol_name, etd_raw, etd_iso, pod_raw, pod_name, eta_raw, eta_iso, service_type, service_location, requested_for, yard_address_raw, footer_note, client_notes, source_document_id, drive_url, revision_number, status, needs_review, missing_fields_json, warnings_json, created_at, updated_at\n\n**Client_A_Equipment**\nequipment_record_id, booking_reference, document_id, line_number, container_type_raw, container_size, container_class, equipment_number, seal_number, remarks, created_at, updated_at\n\n**Errors_Log**\nerror_at, execution_id, node_name, stage, round_id, message_id, document_id, error_type, error_message, raw_context_json, resolved\n",
+        "height": 832,
+        "width": 880,
+        "color": 6
+      },
+      "id": "da234dc1-8df8-4153-af74-4cb5ff171d92",
+      "name": "SHEET COLUMNS — EXACT HEADERS",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        1296
       ]
     }
   ],
@@ -4958,7 +5414,7 @@
         ],
         [
           {
-            "node": "Log Skipped Confirmation",
+            "node": "Close Round After Skip",
             "type": "main",
             "index": 0
           }
@@ -4969,7 +5425,7 @@
       "main": [
         [
           {
-            "node": "Log Outgoing Confirmation",
+            "node": "Was Confirmation Sent?",
             "type": "main",
             "index": 0
           }
@@ -4977,6 +5433,51 @@
         [
           {
             "node": "Log Processing Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was Confirmation Sent?": {
+      "main": [
+        [
+          {
+            "node": "Close Client A Round",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Close Round After Send Failure",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Processing Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close Client A Round": {
+      "main": [
+        [
+          {
+            "node": "Log Outgoing Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close Round After Skip": {
+      "main": [
+        [
+          {
+            "node": "Log Skipped Confirmation",
             "type": "main",
             "index": 0
           }
@@ -5009,14 +5510,14 @@
       "main": [
         [
           {
-            "node": "Close Client A Round",
+            "node": "Split Order Media",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Close Client A Round": {
+    "Close Round After Send Failure": {
       "main": [
         [
           {
@@ -5172,6 +5673,17 @@
         ],
         [
           {
+            "node": "OpenAI - Delete Failed File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Delete Failed File": {
+      "main": [
+        [
+          {
             "node": "Log Processing Error",
             "type": "main",
             "index": 0
@@ -5216,7 +5728,7 @@
       "main": [
         [
           {
-            "node": "Has Persistable Bookings?",
+            "node": "Extraction Needs Error Log?",
             "type": "main",
             "index": 0
           }
@@ -5224,24 +5736,6 @@
         [
           {
             "node": "Log Processing Error",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Has Persistable Bookings?": {
-      "main": [
-        [
-          {
-            "node": "Split Validated Bookings",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Extraction Needs Error Log?",
             "type": "main",
             "index": 0
           }
@@ -5253,6 +5747,29 @@
         [
           {
             "node": "Log Processing Error",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has Persistable Bookings?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has Persistable Bookings?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Persistable Bookings?": {
+      "main": [
+        [
+          {
+            "node": "Split Validated Bookings",
             "type": "main",
             "index": 0
           }
