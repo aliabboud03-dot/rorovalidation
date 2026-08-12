@@ -1,0 +1,142 @@
+{
+  "name": "ACCORDIA WA - CLIENT A - RAW CAPTURE",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## POST-IMPORT SETUP\n\n**Phase 1 — raw payload capture only. No processing, no replies.**\n\n1. Import this JSON into n8n Cloud.\n2. Open the `Evolution - Raw Webhook` node.\n3. Attach a Header Auth credential named `EVOLUTION_WEBHOOK_HEADER`.\n   Authentication is already set to Header Auth and the node references\n   that credential name only — this file contains no secret, so the node\n   shows a credential warning until you attach the real credential.\n4. Use a strong secret header value and never place it inside the workflow JSON.\n5. Publish the workflow.\n6. Copy the **Production URL**, not the Test URL.\n7. Configure Evolution API to POST webhook events to that Production URL.\n8. Initially enable the events needed to observe messages and connection status.\n9. Send messages only in the private `Bot Build` test group.\n10. Send:\n    - Three consecutive text messages.\n    - One PDF.\n    - One image.\n    - One message with a caption.\n11. Open the successful n8n execution.\n12. Copy the complete output from `Preserve Raw Evolution Payload`.\n13. Do not add the real Client A group until the payload has been reviewed.\n14. Do not add Google Sheets, Drive, AI extraction or auto-reply logic to\n    this Phase 1 workflow.",
+        "height": 1088,
+        "width": 720
+      },
+      "id": "63798c1c-0912-4d4f-a4db-0683b5245b68",
+      "name": "POST-IMPORT SETUP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "accordia-client-a-raw-capture",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": {
+            "values": {
+              "responseCode": 200
+            }
+          },
+          "responseData": "{\"received\":true}",
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4964dab7-d932-4130-8f3b-fcd1b0d6309c",
+      "name": "Evolution - Raw Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        304
+      ],
+      "webhookId": "9533b1d9-ced9-4290-af35-36dd2d89ff01",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": null,
+          "name": "EVOLUTION_WEBHOOK_HEADER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "// ============================================================\n// ACCORDIA WA - CLIENT A - RAW CAPTURE  (Phase 1)\n// ============================================================\n// Purpose: preserve the COMPLETE raw webhook payload exactly as\n// received from Evolution API, with zero assumptions about its\n// field names or structure, so a real group-message payload can\n// be inspected before the final Client A processor is built.\n//\n// This node deliberately:\n//   - never renames, filters or deletes any incoming field\n//   - never filters by event type, group or sender\n//   - never downloads media and never calls external services\n//   - uses no environment variables and no hardcoded numbers/IDs\n//   - handles missing properties safely\n// ============================================================\n\n// The complete original n8n webhook item for this execution.\n// (Mode is \"Run Once for Each Item\", so $input.item is the item.)\nconst item = $input.item ?? {};\n\n// The Webhook node places the request data under item.json using\n// these keys: headers, params, query, body, webhookUrl, executionMode.\nconst data = (item && typeof item.json === 'object' && item.json !== null)\n  ? item.json\n  : {};\n\n// Safe stringifier: tolerates circular references and BigInt so the\n// capture can never crash, and pretty-prints (2-space indent) so the\n// payload is easy to copy out of the execution view.\nfunction safeStringify(value) {\n  const seen = new WeakSet();\n  try {\n    return JSON.stringify(\n      value,\n      (key, val) => {\n        if (typeof val === 'object' && val !== null) {\n          if (seen.has(val)) return '[Circular]';\n          seen.add(val);\n        }\n        if (typeof val === 'bigint') return val.toString();\n        return val;\n      },\n      2\n    );\n  } catch (error) {\n    return '[Unserializable payload: ' + error.message + ']';\n  }\n}\n\n// Build the preserved capture. The original body is passed through\n// completely untouched — no renaming, no filtering, no schema\n// assumptions. Missing sections fall back to empty objects / null.\nreturn {\n  json: {\n    capture_version: 'client_a_raw_v1',\n    captured_at: new Date().toISOString(),\n    headers: data.headers ?? {},\n    query: data.query ?? {},\n    params: data.params ?? {},\n    body: 'body' in data ? data.body : {},\n    webhook_url: data.webhookUrl ?? null,\n    execution_mode: data.executionMode ?? null,\n    raw_input: item,\n    raw_payload_json: safeStringify(item),\n  },\n};\n"
+      },
+      "id": "4dc051a8-981b-44ec-85d7-27dac7917789",
+      "name": "Preserve Raw Evolution Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da1e07c3-b696-42c2-aceb-1197a2e3ceae",
+              "name": "capture_status",
+              "value": "stored_in_execution",
+              "type": "string"
+            },
+            {
+              "id": "32c4a14d-3fd9-4647-80cf-6a35f255cb63",
+              "name": "captured_at",
+              "value": "={{ $json.captured_at }}",
+              "type": "string"
+            },
+            {
+              "id": "35eedcfa-aadd-463c-af4c-4aed5938161d",
+              "name": "capture_version",
+              "value": "={{ $json.capture_version }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "56d86998-1d8c-46bb-ab14-aa4cfe9065db",
+      "name": "Capture Complete",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        304
+      ]
+    }
+  ],
+  "connections": {
+    "Evolution - Raw Webhook": {
+      "main": [
+        [
+          {
+            "node": "Preserve Raw Evolution Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve Raw Evolution Payload": {
+      "main": [
+        [
+          {
+            "node": "Capture Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}
