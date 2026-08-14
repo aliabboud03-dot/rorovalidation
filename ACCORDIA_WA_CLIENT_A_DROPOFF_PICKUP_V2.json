@@ -40,103 +40,103 @@
         "assignments": {
           "assignments": [
             {
-              "id": "5e75ce7d-f536-4edb-a0e7-78df8a38d7a3",
+              "id": "be1bdf80-9825-4aea-9037-6a0b53810947",
               "name": "BOT_ENABLED",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "b40c6b75-3343-4313-a23e-4884ae887826",
+              "id": "efcd524a-23f3-4c12-af06-1e1b7754408b",
               "name": "DRY_RUN",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "f7c4bf49-58ff-4076-8acf-3cd6f13cd442",
+              "id": "892af2ad-642e-431d-9ad9-f7df4cce0ad0",
               "name": "CLIENT_PROFILE",
               "value": "CLIENT_A",
               "type": "string"
             },
             {
-              "id": "179b211e-fb5d-4c19-9e22-49b7fb868aec",
+              "id": "0eecadb3-c030-4f96-a518-58051aecfc2c",
               "name": "ZAPI_EXPECTED_INSTANCE_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "c22a2858-a022-419b-b825-125e85122e9f",
+              "id": "b574797f-eeea-49ae-84e8-e602e112405a",
               "name": "ZAPI_CONNECTED_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "61797c53-9c54-4024-ac01-0cd8e834ddbe",
+              "id": "85e850f8-bbc6-4635-b004-103e57c48ed5",
               "name": "CLIENT_A_GROUP_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "89e8c13c-cff5-487b-9cab-bba06db03bca",
+              "id": "107753e0-05c6-4dae-ada0-e29d54971666",
               "name": "CLIENT_A_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "259f0569-db43-4ef0-a663-43c3fd895a97",
+              "id": "0680cb51-b7cf-4249-bbf4-1c79b139653e",
               "name": "GOOGLE_SHEET_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "6378958c-eec6-48fb-a875-5c5dfbe9a729",
+              "id": "d3fc143e-e488-46ff-9f3f-f4fccb1f03e5",
               "name": "GOOGLE_DRIVE_FOLDER_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "79acfe82-d6b6-4ede-ba33-e0f36ca164aa",
+              "id": "22ad004a-38cd-43a6-a60e-c606400fea01",
               "name": "OPENAI_MODEL_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "0bc43479-3b48-4284-b821-0ff8bc3de14b",
+              "id": "20131233-7602-474f-9413-7b00da118321",
               "name": "DEBOUNCE_SECONDS",
               "value": 45,
               "type": "number"
             },
             {
-              "id": "6c83b41b-f690-441e-a997-b6b06ad2dc9b",
+              "id": "c65d02e6-ae09-4275-9052-f4f35ffca3a7",
               "name": "COOLDOWN_SECONDS",
               "value": 300,
               "type": "number"
             },
             {
-              "id": "372c4952-0158-43fb-bed6-550559183e77",
+              "id": "9a4e7aab-5b6d-45de-ac35-ad3c481ec8e9",
               "name": "AUTO_REPLY_ENABLED",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "e98f9a4f-4247-49f1-9dd7-3734acd7dfa5",
+              "id": "95a0963b-7eb0-4867-a3e1-fadec60bc90a",
               "name": "AUTO_REPLY_TEXT",
               "value": "Thank you. We have received your order and are currently processing it. No further action is required at this time. We will contact you if any additional information is needed.",
               "type": "string"
             },
             {
-              "id": "1bfacad2-9583-4c2c-9044-5dc3debc4804",
+              "id": "7235d83b-5e7e-4c75-8551-8f5ba99899bf",
               "name": "ACKNOWLEDGEMENT_PHRASES",
               "value": "thank you,thanks,ok,okay,received,perfect,got it,gracias,merci",
               "type": "string"
             },
             {
-              "id": "f7aa75a8-3bd8-417f-a7fd-85177b01a765",
+              "id": "5f92ddbf-36eb-4bd5-881c-ce2a27c6f030",
               "name": "BOOKING_REQUEST_PHRASES",
               "value": "please process,process the booking,process this booking,process the above,please book,book this,booking request,proceed with the booking,confirm the booking,confirm booking",
               "type": "string"
             },
             {
-              "id": "35f6afdf-8f8b-412a-9e69-c16f68af1089",
+              "id": "4feca4b6-1238-4a10-ba94-4423f95c6872",
               "name": "RECENT_BOOKING_WINDOW_SECONDS",
               "value": 86400,
               "type": "number"
@@ -1648,7 +1648,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "// ============================================================\n// Aggregate Client A Round\n// ------------------------------------------------------------\n// Combines every incoming round message chronologically, counts\n// documents/images, builds the media work list, and decides the\n// TWO reply-eligibility paths:\n//   1. Client A sent booking media in this round; or\n//   2. Client A sent explicit booking-request text AND recently\n//      received bookings in this group are still unacknowledged\n//      (received after the last confirmation, inside the\n//      RECENT_BOOKING_WINDOW_SECONDS window).\n// The actual send additionally requires AUTO_REPLY_ENABLED, not\n// DRY_RUN, and response_sent still false. Extraction outcomes can\n// never influence this decision (it happens before extraction).\n// ============================================================\n\nconst ctx = $('Only Latest Message Continues').first().json;\nconst msgRows = $('Load Round Messages').all().map((i) => i.json)\n  .filter((r) => r && r.message_id\n    && String(r.round_id || '') === String(ctx.round_id)\n    && String(r.direction || 'incoming') === 'incoming');\nmsgRows.sort((a, b) => String(a.received_at || '').localeCompare(String(b.received_at || '')));\n\nconst docRows = $input.all().map((i) => i.json).filter((r) => r && r.document_id);\n\nfunction toBool(v) { return v === true || String(v).toLowerCase() === 'true'; }\nfunction docIdFor(roundId, messageId) {\n  return 'DOC-' + String(roundId) + '-' + String(messageId).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);\n}\n\n// Fallback: if the sheet read lagged, use the current message so\n// booking media is never lost.\nconst source = msgRows.length > 0 ? msgRows : [{\n  message_id: ctx.message_id,\n  received_at: ctx.received_at,\n  message_type: ctx.message_type,\n  message_text: ctx.message_text,\n  caption: ctx.caption,\n  media_url: ctx.media_url,\n  media_mime_type: ctx.media_mime_type,\n  media_file_name: ctx.media_file_name,\n}];\n\nconst textParts = [];\nconst mediaItems = [];\nlet documentCount = 0;\nlet imageCount = 0;\nconst seenMessageIds = new Set();\nfor (const r of source) {\n  if (seenMessageIds.has(String(r.message_id))) continue;\n  seenMessageIds.add(String(r.message_id));\n  const t = String(r.message_text || '').trim();\n  const c = String(r.caption || '').trim();\n  if (t) textParts.push(t);\n  if (c) textParts.push('[caption] ' + c);\n  if (r.message_type === 'document') documentCount += 1;\n  if (r.message_type === 'image') imageCount += 1;\n  if ((r.message_type === 'document' || r.message_type === 'image') && r.media_url) {\n    mediaItems.push({\n      document_id: docIdFor(ctx.round_id, r.message_id),\n      round_id: String(ctx.round_id),\n      message_id: String(r.message_id),\n      source_type: String(r.message_type),\n      media_url: String(r.media_url),\n      media_mime_type: r.media_mime_type ? String(r.media_mime_type) : null,\n      media_file_name: r.media_file_name ? String(r.media_file_name) : null,\n      caption: c,\n      received_at: String(r.received_at || ''),\n    });\n  }\n}\n\n// ---- reply-eligibility path 2: request text + unacknowledged bookings ----\nconst combined = textParts.join('\\n');\nconst requestPhrases = String(ctx.BOOKING_REQUEST_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst lowerCombined = combined.toLowerCase();\nconst hasRequestText = requestPhrases.some((p) => lowerCombined.includes(p));\n\nconst windowSeconds = Number(ctx.RECENT_BOOKING_WINDOW_SECONDS);\nconst windowMs = (Number.isFinite(windowSeconds) && windowSeconds > 0 ? windowSeconds : 86400) * 1000;\nconst nowMs = Date.now();\nconst lastReplyMs = ctx.state_response_sent_at ? Date.parse(String(ctx.state_response_sent_at)) : NaN;\nconst unackedBookings = docRows.filter((d) => {\n  const ps = String(d.parse_status || '');\n  if (ps === 'NOT_CLIENT_A_FORMAT' || ps === 'OTHER') return false;\n  const recMs = d.received_at ? Date.parse(String(d.received_at)) : NaN;\n  if (!Number.isFinite(recMs)) return false;\n  if (nowMs - recMs > windowMs) return false;\n  if (Number.isFinite(lastReplyMs) && recMs <= lastReplyMs) return false;\n  return true;\n});\n\nconst replyEligible = mediaItems.length > 0\n  || (hasRequestText && unackedBookings.length > 0);\n\nlet replySkipReason = null;\nif (!replyEligible) replySkipReason = 'not_reply_eligible';\nelse if (!toBool(ctx.AUTO_REPLY_ENABLED)) replySkipReason = 'auto_reply_disabled';\nelse if (toBool(ctx.DRY_RUN)) replySkipReason = 'dry_run';\nelse if (ctx.state_response_sent === true) replySkipReason = 'already_sent';\n\nreturn {\n  json: {\n    ...ctx,\n    combined_text: combined.slice(0, 45000),\n    round_message_total: seenMessageIds.size,\n    document_count: documentCount,\n    image_count: imageCount,\n    media_items: mediaItems,\n    media_count: mediaItems.length,\n    has_booking_request_text_in_round: hasRequestText,\n    unacked_booking_count: unackedBookings.length,\n    round_reply_eligible: replyEligible,\n    should_send_reply: replySkipReason === null,\n    reply_skip_reason: replySkipReason,\n    aggregated_at: new Date().toISOString(),\n  },\n};\n"
+        "jsCode": "// ============================================================\n// Aggregate Client A Round\n// ------------------------------------------------------------\n// Combines every incoming round message chronologically, counts\n// documents/images, builds the media work list, and decides the\n// TWO reply-eligibility paths:\n//   1. Client A sent booking media in this round; or\n//   2. Client A sent explicit booking-request text AND recently\n//      received bookings in this group are still unacknowledged\n//      (received after the last confirmation, inside the\n//      RECENT_BOOKING_WINDOW_SECONDS window).\n// The actual send additionally requires AUTO_REPLY_ENABLED, not\n// DRY_RUN, and response_sent still false. Extraction outcomes can\n// never influence this decision (it happens before extraction).\n// ============================================================\n\nconst ctx = $('Only Latest Message Continues').first().json;\nconst msgRows = $('Load Round Messages').all().map((i) => i.json)\n  .filter((r) => r && r.message_id\n    && String(r.round_id || '') === String(ctx.round_id)\n    && String(r.direction || 'incoming') === 'incoming');\nmsgRows.sort((a, b) => String(a.received_at || '').localeCompare(String(b.received_at || '')));\n\nconst docRows = $input.all().map((i) => i.json).filter((r) => r && r.document_id);\n\nfunction toBool(v) { return v === true || String(v).toLowerCase() === 'true'; }\nfunction docIdFor(roundId, messageId) {\n  return 'DOC-' + String(roundId) + '-' + String(messageId).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);\n}\n\n// Fallback: if the sheet read lagged, use the current message so\n// booking media is never lost.\nconst source = msgRows.length > 0 ? msgRows : [{\n  message_id: ctx.message_id,\n  received_at: ctx.received_at,\n  message_type: ctx.message_type,\n  message_text: ctx.message_text,\n  caption: ctx.caption,\n  media_url: ctx.media_url,\n  media_mime_type: ctx.media_mime_type,\n  media_file_name: ctx.media_file_name,\n}];\n\nconst textParts = [];\nconst mediaItems = [];\nlet documentCount = 0;\nlet imageCount = 0;\nconst seenMessageIds = new Set();\nfor (const r of source) {\n  if (seenMessageIds.has(String(r.message_id))) continue;\n  seenMessageIds.add(String(r.message_id));\n  const t = String(r.message_text || '').trim();\n  const c = String(r.caption || '').trim();\n  if (t) textParts.push(t);\n  if (c) textParts.push('[caption] ' + c);\n  if (r.message_type === 'document') documentCount += 1;\n  if (r.message_type === 'image') imageCount += 1;\n  if ((r.message_type === 'document' || r.message_type === 'image') && r.media_url) {\n    mediaItems.push({\n      document_id: docIdFor(ctx.round_id, r.message_id),\n      round_id: String(ctx.round_id),\n      message_id: String(r.message_id),\n      source_type: String(r.message_type),\n      media_url: String(r.media_url),\n      media_mime_type: r.media_mime_type ? String(r.media_mime_type) : null,\n      media_file_name: r.media_file_name ? String(r.media_file_name) : null,\n      caption: c,\n      received_at: String(r.received_at || ''),\n    });\n  }\n}\n\n// ---- reply-eligibility path 2: request text + unacknowledged bookings ----\nconst combined = textParts.join('\\n');\nconst requestPhrases = String(ctx.BOOKING_REQUEST_PHRASES || '')\n  .split(',').map((s) => s.trim().toLowerCase()).filter((s) => s.length > 0);\nconst lowerCombined = combined.toLowerCase();\nconst hasRequestText = requestPhrases.some((p) => lowerCombined.includes(p));\n\nconst windowSeconds = Number(ctx.RECENT_BOOKING_WINDOW_SECONDS);\nconst windowMs = (Number.isFinite(windowSeconds) && windowSeconds > 0 ? windowSeconds : 86400) * 1000;\nconst nowMs = Date.now();\nconst lastReplyMs = ctx.state_response_sent_at ? Date.parse(String(ctx.state_response_sent_at)) : NaN;\nconst unackedBookings = docRows.filter((d) => {\n  if (String(d.record_type || '') !== 'DROP_OFF_BOOKING') return false;\n  const recMs = d.received_at ? Date.parse(String(d.received_at)) : NaN;\n  if (!Number.isFinite(recMs)) return false;\n  if (nowMs - recMs > windowMs) return false;\n  if (Number.isFinite(lastReplyMs) && recMs <= lastReplyMs) return false;\n  return true;\n});\n\nconst replyEligible = mediaItems.length > 0\n  || (hasRequestText && unackedBookings.length > 0);\n\nlet replySkipReason = null;\nif (!replyEligible) replySkipReason = 'not_reply_eligible';\nelse if (!toBool(ctx.AUTO_REPLY_ENABLED)) replySkipReason = 'auto_reply_disabled';\nelse if (toBool(ctx.DRY_RUN)) replySkipReason = 'dry_run';\nelse if (ctx.state_response_sent === true) replySkipReason = 'already_sent';\n\nreturn {\n  json: {\n    ...ctx,\n    combined_text: combined.slice(0, 45000),\n    round_message_total: seenMessageIds.size,\n    document_count: documentCount,\n    image_count: imageCount,\n    media_items: mediaItems,\n    media_count: mediaItems.length,\n    has_booking_request_text_in_round: hasRequestText,\n    unacked_booking_count: unackedBookings.length,\n    round_reply_eligible: replyEligible,\n    should_send_reply: replySkipReason === null,\n    reply_skip_reason: replySkipReason,\n    aggregated_at: new Date().toISOString(),\n  },\n};\n"
       },
       "id": "5ca693c0-efb8-4266-8ace-e4045598511c",
       "name": "Aggregate Client A Round",
@@ -3498,7 +3498,8 @@
             "review_status": "",
             "error_message": "",
             "received_at": "={{ $json.received_at }}",
-            "processed_at": ""
+            "processed_at": "",
+            "record_type": ""
           },
           "matchingColumns": [],
           "schema": [
@@ -3631,6 +3632,15 @@
             {
               "id": "processed_at",
               "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "record_type",
+              "displayName": "record_type",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -3858,7 +3868,7 @@
       "parameters": {
         "mode": "runOnceForEachItem",
         "language": "javaScript",
-        "jsCode": "// ============================================================\n// Validate Unified Extraction (deterministic, non-AI)\n// ------------------------------------------------------------\n// Consumes the unified classification/extraction object and\n// prepares the operational rows:\n//   DROP_OFF_BOOKING  -> dropoff_row (requires booking_reference)\n//   PICK_UP_CONTAINER -> pickup_row (requires a normalized number\n//                        matching AAAA0000000 - 4 letters, 7 digits)\n//   OTHER             -> archived silently, no error\n// Document-level parse_status:\n//   PROCESSED | REVIEW_REQUIRED | EXTRACTION_FAILED | OTHER\n// A missing booking_reference or unreadable container number never\n// discards the document (Drive + Documents keep it) - it only\n// suppresses the operational row and produces one error entry.\n// received_at is converted to America/New_York, formatted\n// YYYY-MM-DD HH:mm:ss.\n// ============================================================\n\nconst d = ($input.item ?? {}).json ?? {};\nconst nowIso = new Date().toISOString();\n\nfunction asStr(v) { return (typeof v === 'string' && v.trim().length > 0) ? v.trim() : null; }\n\n// WhatsApp webhook receive timestamp -> America/New_York wall time.\nfunction formatNY(iso) {\n  const dt = new Date(iso);\n  if (!Number.isFinite(dt.getTime())) return '';\n  try {\n    const parts = new Intl.DateTimeFormat('en-CA', {\n      timeZone: 'America/New_York',\n      year: 'numeric', month: '2-digit', day: '2-digit',\n      hour: '2-digit', minute: '2-digit', second: '2-digit',\n      hourCycle: 'h23',\n    }).formatToParts(dt);\n    const p = {};\n    for (const it of parts) p[it.type] = it.value;\n    return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute + ':' + p.second;\n  } catch (e) {\n    // Environment without timezone data: fall back to UTC wall time.\n    const s = dt.toISOString();\n    return s.slice(0, 10) + ' ' + s.slice(11, 19);\n  }\n}\nconst receivedNY = formatNY(d.received_at);\n\nfunction baseOut(extra) {\n  return {\n    json: {\n      ...d,\n      validated_at: nowIso,\n      dropoff_row: null,\n      pickup_row: null,\n      has_dropoff: false,\n      has_pickup: false,\n      ...extra,\n    },\n  };\n}\n\nif (d.extraction_status === 'EXTRACTION_FAILED' || !d.extraction || typeof d.extraction !== 'object') {\n  return baseOut({\n    record_type: 'UNKNOWN',\n    classification_reason: '',\n    parse_status: 'EXTRACTION_FAILED',\n    review_status: 'REVIEW_REQUIRED',\n    needs_review: true,\n    needs_error_log: true,\n    error_stage: 'openai_extraction',\n    error_summary: String(d.extraction_error || 'extraction failed'),\n  });\n}\n\nconst x = d.extraction;\nconst KNOWN_TYPES = ['DROP_OFF_BOOKING', 'PICK_UP_CONTAINER', 'OTHER'];\nconst rawType = typeof x.record_type === 'string' ? x.record_type : '';\nconst recordType = KNOWN_TYPES.includes(rawType) ? rawType : 'OTHER';\nconst classificationReason = asStr(x.classification_reason) || '';\nconst lowConfidence = typeof x.confidence === 'number' && x.confidence < 0.6;\nconst modelReview = x.needs_review === true || lowConfidence\n  || d.extraction_status === 'REVIEW_REQUIRED' || !KNOWN_TYPES.includes(rawType);\n\n// ---- OTHER: archive silently ----\nif (recordType === 'OTHER') {\n  return baseOut({\n    record_type: 'OTHER',\n    classification_reason: classificationReason,\n    parse_status: 'OTHER',\n    review_status: 'OK',\n    needs_review: false,\n    needs_error_log: !KNOWN_TYPES.includes(rawType),\n    error_stage: !KNOWN_TYPES.includes(rawType) ? 'classification' : null,\n    error_summary: !KNOWN_TYPES.includes(rawType)\n      ? 'unknown record_type from model: ' + String(rawType).slice(0, 60) : null,\n  });\n}\n\n// ---- DROP_OFF_BOOKING ----\nif (recordType === 'DROP_OFF_BOOKING') {\n  const b = (x.booking && typeof x.booking === 'object') ? x.booking : null;\n  const ref = b ? asStr(b.booking_reference) : null;\n  if (!b || !ref) {\n    return baseOut({\n      record_type: recordType,\n      classification_reason: classificationReason,\n      parse_status: 'REVIEW_REQUIRED',\n      review_status: 'REVIEW_REQUIRED',\n      needs_review: true,\n      needs_error_log: true,\n      error_stage: 'dropoff_validation',\n      error_summary: 'booking document without booking_reference - no Drop-off row created',\n    });\n  }\n  // Join every equipment line in printed order; empty entries keep the\n  // line positions so no line is discarded.\n  const eq = Array.isArray(b.equipment) ? b.equipment : [];\n  const joinedTypes = eq.map((l) => (l && l.container_type !== null && l.container_type !== undefined)\n    ? String(l.container_type) : '').join(' | ');\n  const joinedRemarks = eq.map((l) => (l && l.remarks !== null && l.remarks !== undefined)\n    ? String(l.remarks) : '').join(' | ');\n  const s = (v) => (v === undefined || v === null) ? '' : String(v);\n  return baseOut({\n    record_type: recordType,\n    classification_reason: classificationReason,\n    parse_status: modelReview ? 'REVIEW_REQUIRED' : 'PROCESSED',\n    review_status: modelReview ? 'REVIEW_REQUIRED' : 'OK',\n    needs_review: modelReview,\n    has_dropoff: true,\n    dropoff_row: {\n      received_at: receivedNY,\n      booking_reference: ref,\n      shipper: s(b.shipper),\n      consignee: s(b.consignee),\n      voyage: s(b.voyage),\n      pol: s(b.pol),\n      etd: s(b.etd),\n      pod: s(b.pod),\n      eta: s(b.eta),\n      container_type: joinedTypes,\n      remarks: joinedRemarks,\n    },\n    needs_error_log: false,\n    error_stage: null,\n    error_summary: null,\n  });\n}\n\n// ---- PICK_UP_CONTAINER ----\nconst c = (x.container && typeof x.container === 'object') ? x.container : null;\nconst candidate = c ? (asStr(c.container_number) || asStr(c.container_number_raw)) : null;\n// Deterministic normalization: uppercase, strip whitespace and hyphens.\nconst normalized = candidate ? candidate.toUpperCase().replace(/[\\s-]+/g, '') : '';\nconst isValidNumber = /^[A-Z]{4}[0-9]{7}$/.test(normalized);\nif (!isValidNumber) {\n  return baseOut({\n    record_type: recordType,\n    classification_reason: classificationReason,\n    parse_status: 'REVIEW_REQUIRED',\n    review_status: 'REVIEW_REQUIRED',\n    needs_review: true,\n    needs_error_log: true,\n    error_stage: 'pickup_validation',\n    error_summary: 'container photo without a readable 4-letter + 7-digit number - no Pick-up row created'\n      + (c && c.container_number_raw ? ' (visible: ' + String(c.container_number_raw).slice(0, 40) + ')' : ''),\n  });\n}\nreturn baseOut({\n  record_type: recordType,\n  classification_reason: classificationReason,\n  parse_status: modelReview ? 'REVIEW_REQUIRED' : 'PROCESSED',\n  review_status: modelReview ? 'REVIEW_REQUIRED' : 'OK',\n  needs_review: modelReview,\n  has_pickup: true,\n  pickup_row: {\n    received_at: receivedNY,\n    container_number: normalized,\n  },\n  needs_error_log: false,\n  error_stage: null,\n  error_summary: null,\n});\n"
+        "jsCode": "// ============================================================\n// Validate Unified Extraction (deterministic, non-AI)\n// ------------------------------------------------------------\n// Consumes the unified classification/extraction object and\n// prepares the operational rows:\n//   DROP_OFF_BOOKING  -> dropoff_row (requires booking_reference)\n//   PICK_UP_CONTAINER -> pickup_row (requires a normalized number\n//                        matching AAAA0000000 - 4 letters, 7 digits)\n//   OTHER             -> archived silently, no error\n// Document-level parse_status:\n//   PROCESSED | REVIEW_REQUIRED | EXTRACTION_FAILED | OTHER\n// A missing booking_reference or unreadable container number never\n// discards the document (Drive + Documents keep it) - it only\n// suppresses the operational row and produces one error entry.\n// received_at is converted to America/New_York, formatted\n// YYYY-MM-DD HH:mm:ss.\n// ============================================================\n\nconst d = ($input.item ?? {}).json ?? {};\nconst nowIso = new Date().toISOString();\n\nfunction asStr(v) { return (typeof v === 'string' && v.trim().length > 0) ? v.trim() : null; }\n\n// WhatsApp webhook receive timestamp -> America/New_York wall time.\nfunction formatNY(iso) {\n  const dt = new Date(iso);\n  if (!Number.isFinite(dt.getTime())) return '';\n  try {\n    const parts = new Intl.DateTimeFormat('en-CA', {\n      timeZone: 'America/New_York',\n      year: 'numeric', month: '2-digit', day: '2-digit',\n      hour: '2-digit', minute: '2-digit', second: '2-digit',\n      hourCycle: 'h23',\n    }).formatToParts(dt);\n    const p = {};\n    for (const it of parts) p[it.type] = it.value;\n    return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute + ':' + p.second;\n  } catch (e) {\n    // Environment without timezone data: fall back to UTC wall time.\n    const s = dt.toISOString();\n    return s.slice(0, 10) + ' ' + s.slice(11, 19);\n  }\n}\nconst receivedNY = formatNY(d.received_at);\n\nfunction baseOut(extra) {\n  return {\n    json: {\n      ...d,\n      validated_at: nowIso,\n      dropoff_row: null,\n      pickup_row: null,\n      has_dropoff: false,\n      has_pickup: false,\n      ...extra,\n    },\n  };\n}\n\nif (d.extraction_status === 'EXTRACTION_FAILED' || !d.extraction || typeof d.extraction !== 'object') {\n  return baseOut({\n    record_type: 'UNKNOWN',\n    classification_reason: '',\n    parse_status: 'EXTRACTION_FAILED',\n    review_status: 'REVIEW_REQUIRED',\n    needs_review: true,\n    needs_error_log: true,\n    error_stage: 'openai_extraction',\n    error_summary: String(d.extraction_error || 'extraction failed'),\n  });\n}\n\nconst x = d.extraction;\nconst KNOWN_TYPES = ['DROP_OFF_BOOKING', 'PICK_UP_CONTAINER', 'OTHER'];\nconst rawType = typeof x.record_type === 'string' ? x.record_type : '';\nconst recordType = KNOWN_TYPES.includes(rawType) ? rawType : 'OTHER';\nconst classificationReason = asStr(x.classification_reason) || '';\nconst lowConfidence = typeof x.confidence === 'number' && x.confidence < 0.6;\nconst modelReview = x.needs_review === true || lowConfidence\n  || d.extraction_status === 'REVIEW_REQUIRED' || !KNOWN_TYPES.includes(rawType);\n\n// ---- OTHER: archive silently. A record_type outside the enum cannot\n// normally occur (strict schema) - if it does, flag it for review.\nif (recordType === 'OTHER') {\n  const unknownType = !KNOWN_TYPES.includes(rawType);\n  return baseOut({\n    record_type: 'OTHER',\n    classification_reason: classificationReason,\n    parse_status: unknownType ? 'REVIEW_REQUIRED' : 'OTHER',\n    review_status: unknownType ? 'REVIEW_REQUIRED' : 'OK',\n    needs_review: unknownType,\n    needs_error_log: unknownType,\n    error_stage: unknownType ? 'classification' : null,\n    error_summary: unknownType\n      ? 'unknown record_type from model: ' + String(rawType).slice(0, 60) : null,\n  });\n}\n\n// ---- DROP_OFF_BOOKING ----\nif (recordType === 'DROP_OFF_BOOKING') {\n  const b = (x.booking && typeof x.booking === 'object') ? x.booking : null;\n  const ref = b ? asStr(b.booking_reference) : null;\n  if (!b || !ref) {\n    return baseOut({\n      record_type: recordType,\n      classification_reason: classificationReason,\n      parse_status: 'REVIEW_REQUIRED',\n      review_status: 'REVIEW_REQUIRED',\n      needs_review: true,\n      needs_error_log: true,\n      error_stage: 'dropoff_validation',\n      error_summary: 'booking document without booking_reference - no Drop-off row created',\n    });\n  }\n  // Join every equipment line in printed order; empty entries keep the\n  // line positions so no line is discarded.\n  const eq = Array.isArray(b.equipment) ? b.equipment : [];\n  const joinedTypes = eq.map((l) => (l && l.container_type !== null && l.container_type !== undefined)\n    ? String(l.container_type) : '').join(' | ');\n  const joinedRemarks = eq.map((l) => (l && l.remarks !== null && l.remarks !== undefined)\n    ? String(l.remarks) : '').join(' | ');\n  const s = (v) => (v === undefined || v === null) ? '' : String(v);\n  return baseOut({\n    record_type: recordType,\n    classification_reason: classificationReason,\n    parse_status: modelReview ? 'REVIEW_REQUIRED' : 'PROCESSED',\n    review_status: modelReview ? 'REVIEW_REQUIRED' : 'OK',\n    needs_review: modelReview,\n    has_dropoff: true,\n    dropoff_row: {\n      received_at: receivedNY,\n      booking_reference: ref,\n      shipper: s(b.shipper),\n      consignee: s(b.consignee),\n      voyage: s(b.voyage),\n      pol: s(b.pol),\n      etd: s(b.etd),\n      pod: s(b.pod),\n      eta: s(b.eta),\n      container_type: joinedTypes,\n      remarks: joinedRemarks,\n    },\n    needs_error_log: false,\n    error_stage: null,\n    error_summary: null,\n  });\n}\n\n// ---- PICK_UP_CONTAINER ----\nconst c = (x.container && typeof x.container === 'object') ? x.container : null;\n// container_number null is the model's explicit \"not clearly readable\"\n// signal - never fall back to the raw text for the operational row.\nconst candidate = c ? asStr(c.container_number) : null;\n// Deterministic normalization: uppercase, strip whitespace and hyphens.\nconst normalized = candidate ? candidate.toUpperCase().replace(/[\\s-]+/g, '') : '';\nconst isValidNumber = /^[A-Z]{4}[0-9]{7}$/.test(normalized);\nif (!isValidNumber) {\n  return baseOut({\n    record_type: recordType,\n    classification_reason: classificationReason,\n    parse_status: 'REVIEW_REQUIRED',\n    review_status: 'REVIEW_REQUIRED',\n    needs_review: true,\n    needs_error_log: true,\n    error_stage: 'pickup_validation',\n    error_summary: 'container photo without a readable 4-letter + 7-digit number - no Pick-up row created'\n      + (c && c.container_number_raw ? ' (visible: ' + String(c.container_number_raw).slice(0, 40) + ')' : ''),\n  });\n}\nreturn baseOut({\n  record_type: recordType,\n  classification_reason: classificationReason,\n  parse_status: modelReview ? 'REVIEW_REQUIRED' : 'PROCESSED',\n  review_status: modelReview ? 'REVIEW_REQUIRED' : 'OK',\n  needs_review: modelReview,\n  has_pickup: true,\n  pickup_row: {\n    received_at: receivedNY,\n    container_number: normalized,\n  },\n  needs_error_log: false,\n  error_stage: null,\n  error_summary: null,\n});\n"
       },
       "id": "449d03cb-7eb8-46f8-b2e3-aa835bf9c551",
       "name": "Validate Unified Extraction",
@@ -3891,7 +3901,8 @@
             "parse_status": "={{ $json.parse_status }}",
             "review_status": "={{ $json.review_status }}",
             "error_message": "={{ $json.error_summary || $json.extraction_error || '' }}",
-            "processed_at": "={{ $json.validated_at }}"
+            "processed_at": "={{ $json.validated_at }}",
+            "record_type": "={{ $json.record_type || '' }}"
           },
           "matchingColumns": [
             "document_id"
@@ -4026,6 +4037,15 @@
             {
               "id": "processed_at",
               "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "record_type",
+              "displayName": "record_type",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -4206,7 +4226,9 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "returnFirstMatch": true
+        }
       },
       "id": "955d812e-573f-4a2d-b118-85592bf04806",
       "name": "Read Existing Drop-off",
@@ -4226,6 +4248,21 @@
     },
     {
       "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// ============================================================\n// Resolve Drop-off Rows\n// ------------------------------------------------------------\n// Joins the authoritative candidate list (Prepare Drop-off Row)\n// with the existing-row lookups and emits EXACTLY one item per\n// booking_reference. This keeps multi-document rounds correct:\n// the read node's output count varies with how many lookups\n// matched (and its empty-result fallback item cannot be paired\n// back to a specific candidate), so the upsert must never rely\n// on per-item pairing across the read.\n// received_at: the existing row wins (original arrival), else\n// the FIRST candidate in this batch; business data: LAST wins.\n// ============================================================\n\nconst prepared = $('Prepare Drop-off Row').all().map((i) => i.json)\n  .filter((r) => r && r.booking_reference);\nconst existingByRef = {};\nfor (const r of $input.all().map((i) => i.json)) {\n  if (r && r.booking_reference) existingByRef[String(r.booking_reference).trim()] = r;\n}\nconst byRef = new Map();\nfor (const p of prepared) {\n  const ref = String(p.booking_reference).trim();\n  const existing = existingByRef[ref] || null;\n  const prior = byRef.get(ref) || null;\n  const receivedAt = (existing && existing.received_at) ? String(existing.received_at)\n    : (prior ? prior.received_at : p.received_at);\n  byRef.set(ref, { ...p, booking_reference: ref, received_at: receivedAt });\n}\nreturn Array.from(byRef.values()).map((j) => ({ json: j }));\n"
+      },
+      "id": "48c5b58d-3764-4906-8b0a-5f1e29daa2a5",
+      "name": "Resolve Drop-off Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12240,
+        192
+      ]
+    },
+    {
+      "parameters": {
         "resource": "sheet",
         "operation": "appendOrUpdate",
         "documentId": {
@@ -4241,17 +4278,17 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "received_at": "={{ $json.booking_reference ? $json.received_at : $('Prepare Drop-off Row').item.json.received_at }}",
-            "booking_reference": "={{ $('Prepare Drop-off Row').item.json.booking_reference }}",
-            "shipper": "={{ $('Prepare Drop-off Row').item.json.shipper }}",
-            "consignee": "={{ $('Prepare Drop-off Row').item.json.consignee }}",
-            "voyage": "={{ $('Prepare Drop-off Row').item.json.voyage }}",
-            "pol": "={{ $('Prepare Drop-off Row').item.json.pol }}",
-            "etd": "={{ $('Prepare Drop-off Row').item.json.etd }}",
-            "pod": "={{ $('Prepare Drop-off Row').item.json.pod }}",
-            "eta": "={{ $('Prepare Drop-off Row').item.json.eta }}",
-            "container_type": "={{ $('Prepare Drop-off Row').item.json.container_type }}",
-            "remarks": "={{ $('Prepare Drop-off Row').item.json.remarks }}"
+            "received_at": "={{ $json.received_at }}",
+            "booking_reference": "={{ $json.booking_reference }}",
+            "shipper": "={{ $json.shipper }}",
+            "consignee": "={{ $json.consignee }}",
+            "voyage": "={{ $json.voyage }}",
+            "pol": "={{ $json.pol }}",
+            "etd": "={{ $json.etd }}",
+            "pod": "={{ $json.pod }}",
+            "eta": "={{ $json.eta }}",
+            "container_type": "={{ $json.container_type }}",
+            "remarks": "={{ $json.remarks }}"
           },
           "matchingColumns": [
             "booking_reference"
@@ -4369,7 +4406,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        12240,
+        12512,
         192
       ],
       "credentials": {
@@ -4417,7 +4454,9 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "returnFirstMatch": true
+        }
       },
       "id": "f1a7b95d-ab84-4afa-a312-8b325b4b7160",
       "name": "Read Existing Pick-up",
@@ -4437,6 +4476,21 @@
     },
     {
       "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// ============================================================\n// Resolve Pick-up Rows\n// ------------------------------------------------------------\n// Same join as Resolve Drop-off Rows, keyed by the normalized\n// container_number: exactly one item per number, the first\n// arrival timestamp is never overwritten by repeats.\n// ============================================================\n\nconst prepared = $('Prepare Pick-up Row').all().map((i) => i.json)\n  .filter((r) => r && r.container_number);\nconst existingByNum = {};\nfor (const r of $input.all().map((i) => i.json)) {\n  if (r && r.container_number) existingByNum[String(r.container_number).trim()] = r;\n}\nconst byNum = new Map();\nfor (const p of prepared) {\n  const num = String(p.container_number).trim();\n  const existing = existingByNum[num] || null;\n  const prior = byNum.get(num) || null;\n  const receivedAt = (existing && existing.received_at) ? String(existing.received_at)\n    : (prior ? prior.received_at : p.received_at);\n  byNum.set(num, { ...p, container_number: num, received_at: receivedAt });\n}\nreturn Array.from(byNum.values()).map((j) => ({ json: j }));\n"
+      },
+      "id": "bb19eb1a-7746-482d-b2b4-57736b6cf931",
+      "name": "Resolve Pick-up Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12512,
+        400
+      ]
+    },
+    {
+      "parameters": {
         "resource": "sheet",
         "operation": "appendOrUpdate",
         "documentId": {
@@ -4452,8 +4506,8 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "received_at": "={{ $json.container_number ? $json.received_at : $('Prepare Pick-up Row').item.json.received_at }}",
-            "container_number": "={{ $('Prepare Pick-up Row').item.json.container_number }}"
+            "received_at": "={{ $json.received_at }}",
+            "container_number": "={{ $json.container_number }}"
           },
           "matchingColumns": [
             "container_number"
@@ -4490,7 +4544,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        12512,
+        12784,
         400
       ],
       "credentials": {
@@ -4671,7 +4725,7 @@
     },
     {
       "parameters": {
-        "content": "## POST-IMPORT SETUP — CLIENT A\n\n**Nothing runs and nothing is sent after a fresh import: `BOT_ENABLED=false`, `DRY_RUN=true`, and every ID placeholder is empty (the intake fails closed until configured).**\n\n1. Import this JSON into n8n Cloud.\n2. Ensure the verified Z-API WhatsApp community node (`@z-api/n8n-nodes-zapi`, \"Z-API WhatsApp\" by Irrah Group) is enabled for this n8n instance (instance owner approves verified community nodes once).\n3. Create a Z-API instance in the Z-API console.\n4. Link the dedicated WhatsApp Business number by scanning the QR code.\n5. Create the n8n credential `ZAPI_ACCORDIA_ORDERS` (type: Z-API API).\n6. Enter the Z-API Instance ID, Instance Token and Client Token ONLY inside that credential UI — never in this workflow, never in Sheets.\n7. Create the OpenAI credential `OPENAI_ACCORDIA_ORDERS` (type: OpenAI) with your API key.\n8. Create the Google credentials `GOOGLE_SHEETS_ACCORDIA_ORDERS` (Google Sheets OAuth2) and `GOOGLE_DRIVE_ACCORDIA_ORDERS` (Google Drive OAuth2).\n9. Create ONE Google Spreadsheet with tabs `Messages_Log`, `Bot_State`, `Order_Rounds`, `Documents`, `Errors_Log`, `Drop-off`, `Pick-up`. Row 1 of each tab must contain the EXACT headers from the \"SHEET COLUMNS — EXACT HEADERS\" sticky note, letter-for-letter — the Sheets nodes hard-fail on any missing/renamed column.\n10. Create one Google Drive folder for Client A order documents.\n11. Fill EVERY field in `CONFIG - CLIENT A`: instance ID, connected phone, group ID, client phone, Sheet ID, Drive folder ID, OpenAI model ID. Attach all four credentials to their nodes (each node references the credential by name and shows a warning until attached).\n12. Keep `BOT_ENABLED=false` and `DRY_RUN=true` while wiring things up.\n13. Publish the workflow.\n14. Copy the **Production URL** from `Z-API - Incoming Message Webhook`.\n15. Configure that HTTPS URL as the Z-API \"On receive\" webhook (Z-API accepts ONLY HTTPS webhook URLs). Recommended: first edit the webhook node Path to a long random value — Z-API cannot send auth headers, so the URL itself is the shared secret; treat it like a credential.\n16. Disable Z-API notifications for messages sent by the connected number (\"notify sent by me\") unless specifically needed — the intake drops `fromMe` events anyway.\n17. Add the bot number ONLY to the private `Bot Build` test group.\n18. For the test run set `BOT_ENABLED=true` (keep `DRY_RUN=true` — replies stay suppressed), set the test group ID + a test client phone in CONFIG, republish, then send: three consecutive text messages, one PDF, and one image with a caption.\n19. Verify in the Sheets/Drive: every incoming message logged in `Messages_Log`; only ONE round in `Order_Rounds`; NO real WhatsApp reply was sent (DRY RUN row appears as outgoing with status DRY_RUN); documents arrive in the Drive folder; `Documents` rows show classification + extraction results; a booking lands as ONE `Drop-off` row and a container photo as ONE `Pick-up` row.\n20. Set the actual Client A group ID and Client A phone in `CONFIG - CLIENT A`.\n21. Set `DRY_RUN=false`.\n22. Set `BOT_ENABLED=true`.\n23. Publish again.\n24. Only then add the dedicated bot number to the real Client A group.\n\n**Security / privacy notes**\n- Z-API cannot attach custom headers to its webhook calls, so the webhook has no header auth by design. Every callback is validated against the configured instance ID, connected phone and group ID, and unknown callers are ignored.\n- Z-API media links expire (30 days) and are fetched DURING the execution; originals are copied to Drive immediately.\n- Successful production executions are NOT retained (`saveDataSuccessExecution: none`) — the operational record lives in Google Sheets and Drive. Failed executions ARE retained for troubleshooting; manual test executions are saved.\n- Request headers are dropped before any record is written; body fields whose names contain token/secret/credential/password/authorization/cookie are redacted; error rows are scrubbed before writing.\n- OpenAI receives ONLY the order file, round text/captions and extraction instructions (`store:false`; temp files deleted after extraction). No credentials, webhook headers, Google IDs, group IDs or config phone numbers are sent.",
+        "content": "## POST-IMPORT SETUP — CLIENT A\n\n**Nothing runs and nothing is sent after a fresh import: `BOT_ENABLED=false`, `DRY_RUN=true`, and every ID placeholder is empty (the intake fails closed until configured).**\n\n1. Import this JSON into n8n Cloud.\n2. Ensure the verified Z-API WhatsApp community node (`@z-api/n8n-nodes-zapi`, \"Z-API WhatsApp\" by Irrah Group) is enabled for this n8n instance (instance owner approves verified community nodes once).\n3. Create a Z-API instance in the Z-API console.\n4. Link the dedicated WhatsApp Business number by scanning the QR code.\n5. Create the n8n credential `ZAPI_ACCORDIA_ORDERS` (type: Z-API API).\n6. Enter the Z-API Instance ID, Instance Token and Client Token ONLY inside that credential UI — never in this workflow, never in Sheets.\n7. Create the OpenAI credential `OPENAI_ACCORDIA_ORDERS` (type: OpenAI) with your API key.\n8. Create the Google credentials `GOOGLE_SHEETS_ACCORDIA_ORDERS` (Google Sheets OAuth2) and `GOOGLE_DRIVE_ACCORDIA_ORDERS` (Google Drive OAuth2).\n9. Create ONE Google Spreadsheet with tabs `Messages_Log`, `Bot_State`, `Order_Rounds`, `Documents`, `Errors_Log`, `Drop-off`, `Pick-up`. Row 1 of each tab must contain the EXACT headers from the \"SHEET COLUMNS — EXACT HEADERS\" sticky note, letter-for-letter — the Sheets nodes hard-fail on any missing/renamed column. If you reuse the V1 spreadsheet, add the new record_type column to the Documents header row.\n10. Create one Google Drive folder for Client A order documents.\n11. Fill EVERY field in `CONFIG - CLIENT A`: instance ID, connected phone, group ID, client phone, Sheet ID, Drive folder ID, OpenAI model ID. Attach all four credentials to their nodes (each node references the credential by name and shows a warning until attached).\n12. Keep `BOT_ENABLED=false` and `DRY_RUN=true` while wiring things up.\n13. Publish the workflow.\n14. Copy the **Production URL** from `Z-API - Incoming Message Webhook`.\n15. Configure that HTTPS URL as the Z-API \"On receive\" webhook (Z-API accepts ONLY HTTPS webhook URLs). Recommended: first edit the webhook node Path to a long random value — Z-API cannot send auth headers, so the URL itself is the shared secret; treat it like a credential.\n16. Disable Z-API notifications for messages sent by the connected number (\"notify sent by me\") unless specifically needed — the intake drops `fromMe` events anyway.\n17. Add the bot number ONLY to the private `Bot Build` test group.\n18. For the test run set `BOT_ENABLED=true` (keep `DRY_RUN=true` — replies stay suppressed), set the test group ID + a test client phone in CONFIG, republish, then send: three consecutive text messages, one PDF, and one image with a caption.\n19. Verify in the Sheets/Drive: every incoming message logged in `Messages_Log`; only ONE round in `Order_Rounds`; NO real WhatsApp reply was sent (DRY RUN row appears as outgoing with status DRY_RUN); documents arrive in the Drive folder; `Documents` rows show classification + extraction results; a booking lands as ONE `Drop-off` row and a container photo as ONE `Pick-up` row.\n20. Set the actual Client A group ID and Client A phone in `CONFIG - CLIENT A`.\n21. Set `DRY_RUN=false`.\n22. Set `BOT_ENABLED=true`.\n23. Publish again.\n24. Only then add the dedicated bot number to the real Client A group.\n\n**Security / privacy notes**\n- Z-API cannot attach custom headers to its webhook calls, so the webhook has no header auth by design. Every callback is validated against the configured instance ID, connected phone and group ID, and unknown callers are ignored.\n- Z-API media links expire (30 days) and are fetched DURING the execution; originals are copied to Drive immediately.\n- Successful production executions are NOT retained (`saveDataSuccessExecution: none`) — the operational record lives in Google Sheets and Drive. Failed executions ARE retained for troubleshooting; manual test executions are saved.\n- Request headers are dropped before any record is written; body fields whose names contain token/secret/credential/password/authorization/cookie are redacted; error rows are scrubbed before writing.\n- OpenAI receives ONLY the order file, round text/captions and extraction instructions (`store:false`; temp files deleted after extraction). No credentials, webhook headers, Google IDs, group IDs or config phone numbers are sent.",
         "height": 1760,
         "width": 880,
         "color": 4
@@ -4793,7 +4847,7 @@
     },
     {
       "parameters": {
-        "content": "## SHEET COLUMNS — EXACT HEADERS\n\nRow 1 of each tab must contain exactly these headers (names must match letter-for-letter; keep the listed order for Drop-off and Pick-up):\n\n**Messages_Log**\nreceived_at, round_id, message_id, instance_id, group_id, group_name, sender_phone, sender_lid, sender_name, direction, message_type, message_text, caption, media_url, media_mime_type, media_file_name, from_me, processing_status, ignored_reason, raw_payload_json\n\n**Bot_State**\nstate_key, group_id, client_phone, current_round_id, round_started_at, last_message_id, last_message_at, message_count, response_sent, response_sent_at, cooldown_until, status, updated_at\n\n**Order_Rounds**\nround_id, group_id, group_name, client_phone, round_started_at, last_message_at, message_count, combined_text, document_count, image_count, reply_text, reply_message_id, reply_sent_at, status, extraction_status, created_at, updated_at\n\n**Documents**\ndocument_id, round_id, message_id, source_type, original_filename, mime_type, zapi_media_url, drive_file_id, drive_url, openai_file_id, parse_status, review_status, error_message, received_at, processed_at\n\n**Drop-off**\nreceived_at, booking_reference, shipper, consignee, voyage, pol, etd, pod, eta, container_type, remarks\n\n**Pick-up**\nreceived_at, container_number\n\n**Errors_Log**\nerror_at, execution_id, node_name, stage, round_id, message_id, document_id, error_type, error_message, raw_context_json, resolved\n\n_Existing `Client_A_Bookings` / `Client_A_Equipment` tabs are historical only — this V2 workflow never writes to them._",
+        "content": "## SHEET COLUMNS — EXACT HEADERS\n\nRow 1 of each tab must contain exactly these headers (names must match letter-for-letter; keep the listed order for Drop-off and Pick-up):\n\n**Messages_Log**\nreceived_at, round_id, message_id, instance_id, group_id, group_name, sender_phone, sender_lid, sender_name, direction, message_type, message_text, caption, media_url, media_mime_type, media_file_name, from_me, processing_status, ignored_reason, raw_payload_json\n\n**Bot_State**\nstate_key, group_id, client_phone, current_round_id, round_started_at, last_message_id, last_message_at, message_count, response_sent, response_sent_at, cooldown_until, status, updated_at\n\n**Order_Rounds**\nround_id, group_id, group_name, client_phone, round_started_at, last_message_at, message_count, combined_text, document_count, image_count, reply_text, reply_message_id, reply_sent_at, status, extraction_status, created_at, updated_at\n\n**Documents**\ndocument_id, round_id, message_id, source_type, original_filename, mime_type, zapi_media_url, drive_file_id, drive_url, openai_file_id, parse_status, review_status, error_message, received_at, processed_at, record_type\n\n**Drop-off**\nreceived_at, booking_reference, shipper, consignee, voyage, pol, etd, pod, eta, container_type, remarks\n\n**Pick-up**\nreceived_at, container_number\n\n**Errors_Log**\nerror_at, execution_id, node_name, stage, round_id, message_id, document_id, error_type, error_message, raw_context_json, resolved\n\n_Existing `Client_A_Bookings` / `Client_A_Equipment` tabs are historical only — this V2 workflow never writes to them._",
         "height": 832,
         "width": 880,
         "color": 6
@@ -5534,6 +5588,17 @@
       "main": [
         [
           {
+            "node": "Resolve Drop-off Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Drop-off Rows": {
+      "main": [
+        [
+          {
             "node": "Upsert Drop-off",
             "type": "main",
             "index": 0
@@ -5583,6 +5648,17 @@
       ]
     },
     "Read Existing Pick-up": {
+      "main": [
+        [
+          {
+            "node": "Resolve Pick-up Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Pick-up Rows": {
       "main": [
         [
           {
