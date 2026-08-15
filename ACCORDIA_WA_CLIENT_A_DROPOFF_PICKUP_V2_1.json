@@ -40,103 +40,103 @@
         "assignments": {
           "assignments": [
             {
-              "id": "09c5c26a-e505-4b2e-b28b-35d8cddd043a",
+              "id": "7929d47c-abd3-48e6-9a97-4ceab0da74f0",
               "name": "BOT_ENABLED",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "28862c69-1c04-439b-8de4-8d7bf76c4b2a",
+              "id": "5206949b-8ad7-4027-b497-83d9a341c969",
               "name": "DRY_RUN",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "027e43b7-b69c-4e55-82df-4931efd20409",
+              "id": "f3d1f959-37c1-4531-a61d-056a19a75f2f",
               "name": "CLIENT_PROFILE",
               "value": "CLIENT_A",
               "type": "string"
             },
             {
-              "id": "7b21b485-0b06-41b6-90b4-1efb0f3c3236",
+              "id": "a4699063-8e6f-43e1-8f21-b47710befe30",
               "name": "ZAPI_EXPECTED_INSTANCE_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "6b5a3f13-d6b1-43d9-839f-41e61838dd0d",
+              "id": "e23a46db-b40d-4678-bd83-8a65dddcd831",
               "name": "ZAPI_CONNECTED_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "f2e9e5de-d688-493c-a82a-5f4fb10be4c2",
+              "id": "7602bad2-95b8-4711-b34a-67eafad702b6",
               "name": "CLIENT_A_GROUP_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "1082d460-0482-4704-b09c-59bedcf8bb13",
+              "id": "3b5d74c7-dbf1-417f-9f9b-6da9ee781096",
               "name": "CLIENT_A_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "9dc973a5-4323-4df6-80a0-b0e5c29d28d2",
+              "id": "926b2877-3231-430d-b5db-b2f0bf74de9f",
               "name": "GOOGLE_SHEET_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "7448c2db-b01e-4b7e-b4d9-ddf462ab331b",
+              "id": "b6d138ae-82e0-42e7-bb37-479fb6d8f883",
               "name": "GOOGLE_DRIVE_FOLDER_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "836c9733-998b-4479-9c48-bf1ed81c11ba",
+              "id": "5c3927f2-5445-4d24-be5e-90a9de87dab5",
               "name": "OPENAI_MODEL_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "683066f1-ff3e-4dbd-81b9-332f65d56d4f",
+              "id": "323be1b6-4c7a-4684-bebf-008eb258e5b3",
               "name": "DEBOUNCE_SECONDS",
               "value": 8,
               "type": "number"
             },
             {
-              "id": "1a7a9bd7-c14f-4e6f-af8c-3ecf19590f19",
+              "id": "9bf0df0b-b805-4162-bfe5-7d449b084ff6",
               "name": "COOLDOWN_SECONDS",
               "value": 300,
               "type": "number"
             },
             {
-              "id": "10b87977-3f62-4780-b517-170e1301ab49",
+              "id": "7fecfcd9-edf5-4eed-b69d-db6e4413f398",
               "name": "AUTO_REPLY_ENABLED",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "46608512-ac55-4552-8e8f-53d9730f7abf",
+              "id": "6d967082-a5fd-49fa-99ea-31e75ab39283",
               "name": "AUTO_REPLY_TEXT",
               "value": "Thank you. We have received your order and are currently processing it. No further action is required at this time. We will contact you if any additional information is needed.",
               "type": "string"
             },
             {
-              "id": "420f2571-5c07-4c48-beed-c7f8fb1a563f",
+              "id": "8b096ac2-3e9e-4e40-8769-7797d8207fc7",
               "name": "ACKNOWLEDGEMENT_PHRASES",
               "value": "thank you,thanks,ok,okay,received,perfect,got it,gracias,merci",
               "type": "string"
             },
             {
-              "id": "3e034506-0f82-4948-a0e8-54f6c8c6dd9f",
+              "id": "5445f716-ab16-49ab-a09e-dac59d6db4c2",
               "name": "BOOKING_REQUEST_PHRASES",
               "value": "please process,process the booking,process this booking,process the above,please book,book this,booking request,proceed with the booking,confirm the booking,confirm booking",
               "type": "string"
             },
             {
-              "id": "f0379d1e-f5c0-4b9e-b726-25869304161f",
+              "id": "2ce4f524-1c48-40db-9f9f-ed83d143345e",
               "name": "RECENT_BOOKING_WINDOW_SECONDS",
               "value": 86400,
               "type": "number"
@@ -1299,8 +1299,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3264,
-        64
+        3808,
+        32
       ]
     },
     {
@@ -1310,8 +1310,23 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        3536,
-        64
+        4080,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "// ============================================================\n// Prepare Client Media\n// ------------------------------------------------------------\n// Emits the CURRENT Client A callback as one message-shaped media\n// work item. It runs after the Bot_State debounce registration\n// (so burst ordering never depends on extraction latency) and\n// before this execution's own debounce wait (so media processing\n// is immediate and per-callback, never re-read from Sheets).\n// ============================================================\n\nconst r = $('Open or Update Message Round').first().json;\nreturn {\n  json: {\n    round_id: r.round_id,\n    message_id: r.message_id,\n    message_type: r.message_type,\n    media_url: r.media_url,\n    media_mime_type: r.media_mime_type,\n    media_file_name: r.media_file_name,\n    caption: r.caption,\n    message_text: r.message_text,\n    received_at: r.received_at,\n  },\n};\n"
+      },
+      "id": "a517428e-4f67-4719-8944-d6da9ad47186",
+      "name": "Prepare Client Media",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4080,
+        0
       ]
     },
     {
@@ -3714,7 +3729,10 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4119,7 +4137,10 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4289,7 +4310,11 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -4460,7 +4485,10 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4517,7 +4545,11 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -4598,7 +4630,10 @@
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4766,7 +4801,11 @@
           "id": null,
           "name": "GOOGLE_SHEETS_ACCORDIA_ORDERS"
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -4786,7 +4825,7 @@
     },
     {
       "parameters": {
-        "content": "## HOW THIS WORKFLOW DECIDES (two independent tracks)\n\n**MEDIA EXTRACTION** — PDFs/images from ANY group participant (except the bot itself) are archived to Drive and classified: DROP_OFF_BOOKING (Accordia-style booking document -> one `Drop-off` row per booking_reference), PICK_UP_CONTAINER (physical container photo with a readable 4-letter+7-digit number -> one `Pick-up` row per container_number) or OTHER (archived only). Employee-sent media is processed SILENTLY (never a WhatsApp reply).\n\n**CLIENT REPLY** — only Client A messages enter the round/debounce logic. At most ONE confirmation per round, and only when:\n1. Client A sent booking media in the round; or\n2. Client A sent explicit booking-request text (see `BOOKING_REQUEST_PHRASES`) while recently received bookings (window: `RECENT_BOOKING_WINDOW_SECONDS`) are still unacknowledged (received after the last confirmation).\n\nExtraction success or failure NEVER triggers or blocks a reply — the reply decision happens before extraction. Cooldown: after a reply, acknowledgement texts are logged without replying; new booking media may open a new round even during cooldown and is never discarded.",
+        "content": "## HOW THIS WORKFLOW DECIDES (two independent tracks)\n\n**MEDIA EXTRACTION** — PDFs/images from ANY group participant (except the bot itself) are archived to Drive and classified: DROP_OFF_BOOKING (Accordia-style booking document -> one `Drop-off` row per booking_reference), PICK_UP_CONTAINER (physical container photo with a readable 4-letter+7-digit number -> one `Pick-up` row per container_number) or OTHER (archived only). Employee-sent media is processed SILENTLY (never a WhatsApp reply).\n\n**CLIENT REPLY** — only Client A messages enter the round/debounce logic. At most ONE confirmation per round, and only when:\n1. Client A sent booking media in the round; or\n2. Client A sent explicit booking-request text (see `BOOKING_REQUEST_PHRASES`) while recently received bookings (window: `RECENT_BOOKING_WINDOW_SECONDS`) are still unacknowledged (received after the last confirmation).\n\nExtraction outcomes NEVER trigger an extra reply - the reply decision is made independently by the burst debounce, after the Bot_State registration that always precedes media work. Cooldown: after a reply, acknowledgement texts are logged without replying; new booking media may open a new round even during cooldown and is never discarded.",
         "height": 560,
         "width": 720,
         "color": 5
@@ -4832,7 +4871,7 @@
     },
     {
       "parameters": {
-        "content": "## 3 · ONE CONFIRMATION REPLY\n\nThe surviving execution aggregates the round, upserts `Order_Rounds`, and checks reply eligibility (see DECISION MODEL). The actual send additionally requires `AUTO_REPLY_ENABLED=true`, `DRY_RUN=false`, and `response_sent` still false. The Z-API WhatsApp node sends `AUTO_REPLY_TEXT` to the group id; the returned message id is logged as an outgoing `Messages_Log` row; `Bot_State` closes with `response_sent=TRUE` and `cooldown_until = now + COOLDOWN_SECONDS`. The reply debounce is fully decoupled from media processing: extraction runs per callback and the confirmation may be sent before or after extraction completes; extraction outcomes never trigger another reply. The round state is closed FIRST after a confirmed send (and every post-send Sheets write retries), so a transient failure can never re-open the reply window. Skipped sends (dry run / disabled) are logged and close the round the same way. The Z-API node reports send failures on its normal output as an error field, so a dedicated gate checks the returned messageId: a failed send is error-logged, the round closes UNREPLIED (no cooldown), and archiving/extraction still runs — the reply is not retried automatically.",
+        "content": "## 3 · ONE CONFIRMATION REPLY\n\nThe surviving execution aggregates the round, upserts `Order_Rounds`, and checks reply eligibility (see DECISION MODEL). The actual send additionally requires `AUTO_REPLY_ENABLED=true`, `DRY_RUN=false`, and `response_sent` still false. The Z-API WhatsApp node sends `AUTO_REPLY_TEXT` to the group id; the returned message id is logged as an outgoing `Messages_Log` row; `Bot_State` closes with `response_sent=TRUE` and `cooldown_until = now + COOLDOWN_SECONDS`. Bot_State registration happens within seconds of EVERY callback, before any media/OpenAI work, so burst ordering and the one-reply guarantee never depend on extraction latency (burst window: DEBOUNCE_SECONDS, default 8s per the V2.1 spec). Each callback runs its own archive/extraction before its own debounce wait begins: a text-final burst replies without waiting for sibling extractions, while a media-final burst replies after that final callback's extraction completes. Extraction outcomes never trigger another reply. The round state is closed FIRST after a confirmed send (and every post-send Sheets write retries), so a transient failure can never re-open the reply window. Skipped sends (dry run / disabled) are logged and close the round the same way. The Z-API node reports send failures on its normal output as an error field, so a dedicated gate checks the returned messageId: a failed send is error-logged, the round closes UNREPLIED (no cooldown), and archiving/extraction still runs — the reply is not retried automatically.",
         "height": 288,
         "width": 1440
       },
@@ -4847,7 +4886,7 @@
     },
     {
       "parameters": {
-        "content": "## 4 · MEDIA ARCHIVE (immediate, per callback)\n\nEvery allowed, non-duplicate booking/container callback enters this chain IMMEDIATELY and independently - exactly one work item per callback, built from the callback's OWN message_id and media_url (never re-read from Messages_Log, never waiting for the reply debounce). Z-API sends each image of a multi-select as its own callback, so a burst of N images yields N independent items and none can be lost to Sheets read-lag. Media is downloaded from the temporary Z-API URL during the execution, uploaded to Drive under `DOC-<round>-<message>__<original>`, and a `Documents` row is created before extraction, so a later failure never loses the archive. A failure on one callback does not affect the others. Employee media takes the same path, silently.",
+        "content": "## 4 · MEDIA ARCHIVE (immediate, per callback)\n\nEvery allowed, non-duplicate booking/container callback enters this chain IMMEDIATELY and independently - exactly one work item per callback, built from the callback's OWN message_id and media_url (never re-read from Messages_Log, never waiting for the reply debounce). Z-API sends each image of a multi-select as its own callback, so a burst of N images yields N independent items and none can be lost to Sheets read-lag. Media is downloaded from the temporary Z-API URL during the execution, uploaded to Drive under `DOC-<round>-<message>__<original>`, and a `Documents` row is created before extraction, so a later failure never loses the archive. A failure on one callback does not affect the others, and Bot_State registration always precedes this chain, so media failures cannot suppress the burst's reply. Extraction context is the callback's own caption/text (burst siblings are separate callbacks). Employee media takes the same path, silently.",
         "height": 240,
         "width": 1120
       },
@@ -5112,30 +5151,7 @@
       "main": [
         [
           {
-            "node": "Client Sent Order Media?",
-            "type": "main",
-            "index": 0
-          },
-          {
             "node": "Round Continues?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Client Sent Order Media?": {
-      "main": [
-        [
-          {
-            "node": "Split Order Media",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "No Client Media - Stop",
             "type": "main",
             "index": 0
           }
@@ -5164,7 +5180,41 @@
       "main": [
         [
           {
+            "node": "Client Sent Order Media?",
+            "type": "main",
+            "index": 0
+          },
+          {
             "node": "Wait for Client Message Burst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Sent Order Media?": {
+      "main": [
+        [
+          {
+            "node": "Prepare Client Media",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Client Media - Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Client Media": {
+      "main": [
+        [
+          {
+            "node": "Split Order Media",
             "type": "main",
             "index": 0
           }
@@ -5638,6 +5688,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Log Processing Error",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -5698,6 +5755,13 @@
         [
           {
             "node": "Resolve Pick-up Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Processing Error",
             "type": "main",
             "index": 0
           }
