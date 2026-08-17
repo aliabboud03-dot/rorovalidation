@@ -40,103 +40,103 @@
         "assignments": {
           "assignments": [
             {
-              "id": "fe537738-b6c4-4dc8-ad23-3724a12cfad1",
+              "id": "db116bd5-b82d-4b64-a341-07c61dc5d743",
               "name": "BOT_ENABLED",
               "value": false,
               "type": "boolean"
             },
             {
-              "id": "722e494b-32f7-4c5e-b993-1b93e58c7132",
+              "id": "af80a8b6-69a9-4bda-a8e1-56657dbac9d6",
               "name": "DRY_RUN",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "0962d519-4df1-48ed-897b-b4911745a5d1",
+              "id": "e5f9250d-d3b8-4627-804c-a2121953cb6c",
               "name": "CLIENT_PROFILE",
               "value": "CLIENT_A",
               "type": "string"
             },
             {
-              "id": "ba275ad6-ab0a-46f7-b801-867d6d74a492",
+              "id": "807f72e0-86a7-4c5a-890d-e6b788882268",
               "name": "ZAPI_EXPECTED_INSTANCE_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "c8ea99d1-6f6a-4e0d-b2b4-237b50820d72",
+              "id": "d9dfcb4d-e1c8-47f1-adbe-efa14a6894a9",
               "name": "ZAPI_CONNECTED_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "20456086-d6e9-4a42-9043-247e415b9ab5",
+              "id": "342cb3aa-a0da-4626-855d-e49ad5f2300f",
               "name": "CLIENT_A_GROUP_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "469329b0-c65e-49b9-bddc-9b497fddb380",
+              "id": "92f1a924-7817-4a9a-820c-610a798f0c75",
               "name": "CLIENT_A_PHONE",
               "value": "",
               "type": "string"
             },
             {
-              "id": "f334a4bc-26d4-43a2-ace9-5755e5a80d46",
+              "id": "69f73cce-bc8c-49af-b68a-bd85916ef76c",
               "name": "GOOGLE_SHEET_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "0ba1bf15-f0b5-4328-84ce-871ed75bdc26",
+              "id": "25eb86a2-1db8-4e9f-b747-1828f893b7f9",
               "name": "GOOGLE_DRIVE_FOLDER_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "b18c0c58-8627-468b-8520-bbfdc60b3bfc",
+              "id": "fd47ef4c-dab9-4641-af19-f410ee902fc1",
               "name": "OPENAI_MODEL_ID",
               "value": "",
               "type": "string"
             },
             {
-              "id": "55032884-9910-424d-9a08-47b954777813",
+              "id": "5eaf5a15-cfec-4b85-830c-4988750b8b33",
               "name": "DEBOUNCE_SECONDS",
               "value": 8,
               "type": "number"
             },
             {
-              "id": "a984ba49-0534-4729-87fe-65553cf3acd9",
+              "id": "a027e22a-7085-44a4-8a5c-d30102f151cf",
               "name": "COOLDOWN_SECONDS",
               "value": 300,
               "type": "number"
             },
             {
-              "id": "d88878bb-7538-464b-89ca-279499a69d29",
+              "id": "fd0c48f7-74f9-4aeb-8990-25f36934ca90",
               "name": "AUTO_REPLY_ENABLED",
               "value": true,
               "type": "boolean"
             },
             {
-              "id": "a97f8565-e886-4f88-b075-a640762ed12b",
+              "id": "b3471a80-4687-4ddb-bfed-7d629839b498",
               "name": "AUTO_REPLY_TEXT",
               "value": "Thank you. We have received your order and are currently processing it. No further action is required at this time. We will contact you if any additional information is needed.",
               "type": "string"
             },
             {
-              "id": "d3a844b8-7b4b-4f36-b3c3-f233c125df2d",
+              "id": "5bd5e837-23d3-4d99-820e-8f48fdebbfa1",
               "name": "ACKNOWLEDGEMENT_PHRASES",
               "value": "thank you,thanks,ok,okay,received,perfect,got it,gracias,merci",
               "type": "string"
             },
             {
-              "id": "991ebdf4-770b-417b-95e2-2697c1699910",
+              "id": "ba7a55a3-ab3a-4c59-a6e9-27be0e2eed02",
               "name": "BOOKING_REQUEST_PHRASES",
               "value": "please process,process the booking,process this booking,process the above,please book,book this,booking request,proceed with the booking,confirm the booking,confirm booking",
               "type": "string"
             },
             {
-              "id": "5b946aee-2b10-4be7-a4ad-36f1fcad895d",
+              "id": "db7e3999-397c-4779-aee9-5f224078b4ca",
               "name": "RECENT_BOOKING_WINDOW_SECONDS",
               "value": 86400,
               "type": "number"
@@ -4313,8 +4313,7 @@
       "alwaysOutputData": true,
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4558,8 +4557,7 @@
       "alwaysOutputData": true,
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "waitBetweenTries": 2000
     },
     {
       "parameters": {
@@ -4936,7 +4934,7 @@
     },
     {
       "parameters": {
-        "content": "## 6 · DROP-OFF / PICK-UP ROWS & ERRORS\n\nRouting: DROP_OFF_BOOKING -> `Drop-off` (one row per booking_reference; a repeat never adds a row and KEEPS the original received_at; changed business data updates the same row, still keeping the original received_at; multiple equipment lines are joined with \" | \" in printed order). PICK_UP_CONTAINER -> `Pick-up` (one row per normalized container_number; repeats keep the first received_at). OTHER -> archived in Drive/Documents only. Missing booking_reference or an unreadable container number keeps the document archived and appends one scrubbed `Errors_Log` row. received_at is the WhatsApp receive time converted to America/New_York (YYYY-MM-DD HH:mm:ss). Each tab ends with the employee-controlled `work_status` dropdown (values exactly NOT READY / READY): every NEW row starts NOT READY, the workflow NEVER writes READY, and on re-sends/updates the EXISTING row's valid status always survives (blank or invalid legacy values become NOT READY). One-time spreadsheet setup for the dropdown lives in V2_2_WORK_STATUS_SHEETS_SETUP.md. The historical `Client_A_Bookings` / `Client_A_Equipment` tabs are NOT written by this workflow.",
+        "content": "## 6 · DROP-OFF / PICK-UP ROWS & ERRORS\n\nRouting: DROP_OFF_BOOKING -> `Drop-off` (one row per booking_reference; a repeat never adds a row and KEEPS the original received_at; changed business data updates the same row, still keeping the original received_at; multiple equipment lines are joined with \" | \" in printed order). PICK_UP_CONTAINER -> `Pick-up` (one row per normalized container_number; repeats keep the first received_at). OTHER -> archived in Drive/Documents only. Missing booking_reference or an unreadable container number keeps the document archived and appends one scrubbed `Errors_Log` row. received_at is the WhatsApp receive time converted to America/New_York (YYYY-MM-DD HH:mm:ss). Each tab ends with the employee-controlled `work_status` dropdown (values exactly NOT READY / READY): every NEW row starts NOT READY, the workflow NEVER writes READY, and on re-sends/updates the EXISTING row's valid status always survives (blank or invalid legacy values become NOT READY). One-time spreadsheet setup for the dropdown lives in V2_2_WORK_STATUS_SHEETS_SETUP.md (add the headers BEFORE activating V2.2 - writes hard-fail until they exist). If the existing-row lookup fails after retries, the execution STOPS rather than risking a status reset. Known small race: a READY set while the same booking/container is mid-reprocessing (seconds) may be reverted - simply re-set it. The historical `Client_A_Bookings` / `Client_A_Equipment` tabs are NOT written by this workflow.",
         "height": 288,
         "width": 1440
       },
@@ -5708,13 +5706,6 @@
             "type": "main",
             "index": 0
           }
-        ],
-        [
-          {
-            "node": "Log Processing Error",
-            "type": "main",
-            "index": 0
-          }
         ]
       ]
     },
@@ -5775,13 +5766,6 @@
         [
           {
             "node": "Resolve Pick-up Rows",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Log Processing Error",
             "type": "main",
             "index": 0
           }
